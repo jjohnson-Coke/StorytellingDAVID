@@ -119,6 +119,19 @@ function qrSVG() {
   return `<svg viewBox="-12 -12 ${N * cell + 24} ${N * cell + 24}" class="qr-svg" fill="#fff">${rects}${f(0, 0)}${f(N - 7, 0)}${f(0, N - 7)}</svg>`;
 }
 
+/* Aro del logo en 3D: la mitad de arriba pasa por detrás de las letras y la de abajo por enfrente.
+   Se dibujan dos copias sincronizadas; la de enfrente solo muestra la mitad inferior. */
+function orbitSVG(side) {
+  const id = 'orbit-' + side;
+  const clip = side === 'front' ? `<clipPath id="${id}-clip"><rect x="0" y="150" width="1000" height="160"/></clipPath>` : '';
+  return `<svg class="logo-orbit orbit-${side}" viewBox="0 0 1000 300" aria-hidden="true">
+    <defs><linearGradient id="${id}-g"><stop offset="0" stop-color="#6CB4E4" stop-opacity="0"/><stop offset=".5" stop-color="#A8D8F5"/><stop offset="1" stop-color="#6CB4E4" stop-opacity="0"/></linearGradient>${clip}</defs>
+    <g ${side === 'front' ? `clip-path="url(#${id}-clip)"` : ''}>
+      <ellipse cx="500" cy="150" rx="470" ry="96" fill="none" stroke="url(#${id}-g)" stroke-width="2"/>
+      <circle r="6" fill="#fff" class="orbit-dot"><animateMotion begin="0s" dur="9s" repeatCount="indefinite" path="M30,150 a470,96 0 1,0 940,0 a470,96 0 1,0 -940,0"/></circle>
+    </g></svg>`;
+}
+
 /* Máquina de escribir */
 function keyboardHTML() {
   const rows = ['QWERTYUIOP', 'ASDFGHJKLÑ', 'ZXCVBNM'];
@@ -160,9 +173,7 @@ export const SCENES = {
     build(el) {
       el.innerHTML = `<div class="cover">
         <div class="logo" aria-label="${esc(C.brand.name)}">
-          <svg class="logo-orbit" viewBox="0 0 1000 300" aria-hidden="true"><ellipse cx="500" cy="150" rx="470" ry="96" fill="none" stroke="url(#orbitG)" stroke-width="2"/>
-            <defs><linearGradient id="orbitG"><stop offset="0" stop-color="#6CB4E4" stop-opacity="0"/><stop offset=".5" stop-color="#A8D8F5"/><stop offset="1" stop-color="#6CB4E4" stop-opacity="0"/></linearGradient></defs>
-            <circle r="6" fill="#fff" class="orbit-dot"><animateMotion dur="9s" repeatCount="indefinite" path="M30,150 a470,96 0 1,0 940,0 a470,96 0 1,0 -940,0"/></circle></svg>
+          ${orbitSVG('back')}${orbitSVG('front')}
           <div class="logo-word"><span class="w-tec">TEC</span><span class="w-360">360</span></div>
         </div>
         <p class="cover-sub">${esc(C.brand.tagline)}</p>
