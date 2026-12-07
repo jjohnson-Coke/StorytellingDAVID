@@ -69,6 +69,13 @@ function countUp(el, from, to, dur, delay = 0) {
 const avatarSVG = () => `<svg viewBox="0 0 200 200" class="avatar"><circle cx="100" cy="100" r="96" fill="#132A3A" stroke="#6CB4E4" stroke-opacity=".5" stroke-width="2"/><circle cx="100" cy="80" r="34" fill="#6CB4E4" opacity=".75"/><path d="M38 170c8-36 34-52 62-52s54 16 62 52" fill="#6CB4E4" opacity=".75"/></svg>`;
 
 const ICONS = {
+  robot: '<rect x="4" y="8" width="16" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8V4.5M10 4h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 13v2M14.5 13v2M2 13v3M22 13v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  birrete: '<path d="M2 9l10-5 10 5-10 5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 11v5c2 2 10 2 12 0v-5M22 9v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  esfera: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+  espejo: '<rect x="6" y="2.5" width="12" height="19" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2" fill="currentColor"/><path d="M8.8 17c.4-2.4 1.6-3.6 3.2-3.6s2.8 1.2 3.2 3.6" fill="currentColor"/>',
+  busqueda: '<circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  microfono: '<rect x="9" y="2.5" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M9 21h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="9" cy="10.5" r="1.1" fill="currentColor"/><circle cx="12" cy="10.5" r="1.1" fill="currentColor"/><circle cx="15" cy="10.5" r="1.1" fill="currentColor"/>',
   brujula: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 5l2.4 7L12 19l-2.4-7z" fill="currentColor"/>',
   red: '<circle cx="5" cy="17" r="2.6" fill="currentColor"/><circle cx="19" cy="17" r="2.6" fill="currentColor"/><circle cx="12" cy="5" r="2.6" fill="currentColor"/><path d="M5 17L12 5l7 12z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
   chispa: '<path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="currentColor"/>',
@@ -121,8 +128,8 @@ function qrSVG() {
 
 /* Aro del logo en 3D: la mitad de arriba pasa por detrás de las letras y la de abajo por enfrente.
    Se dibujan dos copias sincronizadas; la de enfrente solo muestra la mitad inferior. */
-function orbitSVG(side) {
-  const id = 'orbit-' + side;
+function orbitSVG(side, key = 'cover') {
+  const id = `orbit-${key}-${side}`;
   const clip = side === 'front' ? `<clipPath id="${id}-clip"><rect x="0" y="150" width="1000" height="160"/></clipPath>` : '';
   return `<svg class="logo-orbit orbit-${side}" viewBox="0 0 1000 300" aria-hidden="true">
     <defs><linearGradient id="${id}-g"><stop offset="0" stop-color="#6CB4E4" stop-opacity="0"/><stop offset=".5" stop-color="#A8D8F5"/><stop offset="1" stop-color="#6CB4E4" stop-opacity="0"/></linearGradient>${clip}</defs>
@@ -243,7 +250,7 @@ export const SCENES = {
         <div class="cards-zoom"><div class="cards">
           <div class="card-slot slot-left b" data-build="0">${card(P.mascota, 'card--side')}</div>
           <div class="card-slot slot-center b" data-build="2">${card(P.heroina, 'card--hero')}</div>
-          <div class="card-slot slot-right b" data-build="1">${card(P.eugenio, 'card--side card--legend')}</div>
+          <div class="card-slot slot-right b" data-build="1">${card(P.eugenio, 'card--side card--mentor')}</div>
         </div></div>
         <p class="remate b" data-build="3">${esc(P.remate)}</p>`;
     },
@@ -323,7 +330,7 @@ export const SCENES = {
         </div>
         <div class="panel panel-concierge">
           <div class="welcome">
-            <div class="welcome-mascot"><img data-src="${C.personajes.mascota.img}" alt=""></div>
+            <div class="welcome-mascot welcome-staff"><img data-src="${O.concierge.staff.img}" alt=""><span class="staff-tag">${esc(O.concierge.staff.etiqueta)}</span></div>
             <div class="travelers">${Array.from({ length: O.concierge.grupo }, (_, i) => `<span class="traveler" style="--i:${i}"></span>`).join('')}</div>
             <div class="group-count"><span class="gc-n">0</span><span class="gc-k">/ ${O.concierge.grupo} viajeros</span></div>
           </div>
@@ -332,8 +339,8 @@ export const SCENES = {
         <div class="panel panel-tunel">
           <div class="tunnel">${O.tunel.hitos.map((h, i) => `<div class="hito" data-i="${i}">
               <div class="hito-photo">${h.foto ? `<img data-src="${h.foto}" alt="">` : photoPlaceholder(h.anio)}</div>
-              <div class="hito-anio">${esc(h.anio)}</div><p class="hito-txt">${esc(h.texto)}</p></div>`).join('')}</div>
-          <div class="timeline"><span class="tl-line"></span>${O.tunel.hitos.map((h, i) => `<span class="tl-star" data-i="${i}" style="--x:${(i / (O.tunel.hitos.length - 1)) * 100}%"><i></i><b>${esc(h.anio)}</b></span>`).join('')}</div>
+              <div class="hito-row"><div class="hito-anio">${esc(h.anio)}</div>${h.inst ? `<span class="hito-inst">${esc(h.inst)}</span>` : ''}</div><p class="hito-txt">${esc(h.texto)}</p></div>`).join('')}</div>
+          <div class="timeline"><span class="tl-line"></span>${O.tunel.hitos.map((h, i) => `<span class="tl-star" data-i="${i}" style="--x:${(i / (O.tunel.hitos.length - 1)) * 100}%"><i></i><b>${esc(h.anio)}</b><em>${esc(h.inst || '')}</em></span>`).join('')}</div>
           <div class="narrator"><img data-src="${C.personajes.mascota.img}" alt=""><span class="bubble">${esc(O.tunel.voz)}</span></div>
           <p class="caption caption-top">${esc(O.tunel.titulo)}</p>
         </div>
@@ -419,12 +426,13 @@ export const SCENES = {
     steps: 2,
     build(el) {
       const E = C.exploracion;
-      const POS = [[760, 300], [1130, 215], [1520, 330], [930, 620], [1380, 640]];
+      const POS = [[720, 330], [1020, 290], [1320, 330], [1620, 290], [870, 630], [1170, 660], [1470, 630]];
       el.innerHTML = `${label(E.label)}
         <div class="explorer"><img data-src="${C.personajes.heroina.img}" alt=""><span class="bubble bubble-big">${esc(E.pregunta)}</span></div>
-        <div class="islands">${E.islas.map((is, i) => `<div class="island b" data-build="1" style="--x:${POS[i][0]}px;--y:${POS[i][1]}px;--d:${i * 140}ms;--bob:${4.5 + i * 0.7}s">
+        <div class="playground b" data-build="1"><span class="pg-k">${esc(E.playground.etiqueta)}</span><span class="pg-t">${esc(E.playground.titulo)}</span></div>
+        <div class="islands">${E.islas.map((is, i) => `<div class="island b" data-build="1" style="--x:${POS[i % POS.length][0]}px;--y:${POS[i % POS.length][1]}px;--d:${200 + i * 130}ms;--bob:${4.5 + i * 0.6}s">
             <div class="island-float">${islandSVG(is.icon)}
-            <div class="island-meta"><span class="island-k">Isla ${i + 1}</span><span class="island-n">${esc(is.nombre)}</span><span class="xp">+${is.xp} XP</span></div></div></div>`).join('')}</div>
+            <div class="island-meta"><span class="island-k">Isla ${i + 1}</span><span class="island-n">${esc(is.nombre)}</span></div></div></div>`).join('')}</div>
         <p class="remate b" data-build="2">${esc(E.remate)}</p>
         <div class="note b" data-build="2"><span class="note-time">${esc(E.nota.hora)}</span><span>${esc(E.nota.texto)}</span></div>
         ${emotion(E.emocion)}`;
@@ -504,13 +512,13 @@ export const SCENES = {
 
   /* 8 · ACTO III · LA REVELACIÓN (clímax) --------------------------------- */
   revelacion: {
-    steps: 4,
+    steps: 5,
     build(el) {
       const R = C.revelacion;
       const isl = C.exploracion.islas;
       const N = isl.length, RAD = 395;
-      const pos = isl.map((_, i) => { const a = -Math.PI / 2 + (i / N) * Math.PI * 2; return [960 + Math.cos(a) * RAD * 1.25, 540 + Math.sin(a) * RAD * 0.98]; });
-      const from = [[-200, 120], [2100, -100], [2150, 1200], [-250, 1250], [-300, 500]];
+      const pos = isl.map((_, i) => { const a = -Math.PI / 2 + (i / N) * Math.PI * 2; return [960 + Math.cos(a) * RAD * 1.3, 530 + Math.sin(a) * RAD * 0.9]; });
+      const from = pos.map(([x, y]) => [960 + (x - 960) * 3.2, 540 + (y - 540) * 3.2]);
       const links = pos.map((p, i) => { const q = pos[(i + 1) % N]; return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" pathLength="1" class="k-line" style="--d:${i * 120}ms"/>`; }).join('')
         + pos.map((p, i) => `<line x1="960" y1="540" x2="${p[0]}" y2="${p[1]}" pathLength="1" class="k-line k-spoke" style="--d:${600 + i * 80}ms"/>`).join('');
       const crowd = Array.from({ length: R.invitados }, (_, i) => `<div class="mini" style="--i:${i};--v:${55 + ((i * 37) % 45)}"><span class="mini-av"></span><span class="mini-bar"><i></i></span></div>`).join('');
@@ -527,9 +535,11 @@ export const SCENES = {
         <div class="flash"></div>
         <svg class="links" viewBox="0 0 1920 1080">${links}</svg>
         <div class="r-islands">${isl.map((is, i) => `<div class="r-island" style="--x:${pos[i][0]}px;--y:${pos[i][1]}px;--fx:${from[i][0]}px;--fy:${from[i][1]}px;--d:${i * 110}ms">${islandSVG(is.icon)}<span>${esc(is.nombre)}</span></div>`).join('')}</div>
-        <h1 class="giant"><span class="g1">${esc(R.gigante[0])}</span><span class="g2">${esc(R.gigante[1])}</span></h1>
+        <h1 class="giant"><span class="g1">${esc(R.gigante[0])}</span><span class="g2">${R.gigante[1].split(C.brand.name).map(esc).join(`<span class="giant-logo">${orbitSVG('back', 'giant')}${orbitSVG('front', 'giant')}<span class="logo-word"><span class="w-tec">TEC</span><span class="w-360">360</span></span></span>`)}</span></h1>
         <div class="crowd">${crowd}</div>
         <div class="hero-final">${card(h, 'card--hero card--final')}</div>
+        <div class="hero-msg b" data-build="5"><h2 class="hm-t">${esc(R.rumbo.titulo)}</h2><p class="hm-p">${esc(R.rumbo.texto)}</p>
+          <div class="hm-chips">${R.rumbo.chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div></div>
         ${emotion(R.emocion, 4)}`;
     },
     render(ctx, n, { instant }) {
@@ -564,6 +574,10 @@ export const SCENES = {
           el.classList.remove('flashing');
           ctx.busy(false);
         })();
+      }
+      if (n === 5) {
+        fillCard(heroCard, true);
+        rumbo.style.setProperty('--v', 100); rv.textContent = 100; heroCard.classList.add('maxed'); el.classList.add('crowd-full');
       }
       if (n === 4) {
         fillCard(heroCard, true);
@@ -634,26 +648,49 @@ export const SCENES = {
     },
   },
 
-  /* 10 · EPÍLOGO ----------------------------------------------------------- */
+  /* 10 · EPÍLOGO · NETWORKING ------------------------------------------- */
   epilogo: {
     steps: 1,
     build(el) {
       const isl = C.exploracion.islas;
-      const pos = [[420, 400], [760, 250], [1160, 290], [1500, 420], [960, 540]];
-      const edges = [[0, 1], [1, 2], [2, 3], [0, 4], [1, 4], [2, 4], [3, 4]];
-      let s = 3; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
-      const people = Array.from({ length: 34 }, (_, i) => { const p = pos[i % pos.length]; const a = rnd() * Math.PI * 2, r = 110 + rnd() * 90; return [p[0] + Math.cos(a) * r * 1.3, p[1] + Math.sin(a) * r * 0.7 + 40]; });
-      const pl = people.map((p, i) => { const q = people[(i * 7 + 5) % people.length]; return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" class="net-line" style="--d:${(i % 12) * 0.35}s"/>`; }).join('');
+      // islas conectadas al fondo, en arco
+      const ipos = isl.map((_, i) => { const t = isl.length > 1 ? i / (isl.length - 1) : .5; return [260 + t * 1400, 300 - Math.sin(t * Math.PI) * 70]; });
+      // grupos de personas platicando
+      const groups = [[360, 640, 4], [790, 720, 5], [1200, 620, 4], [1600, 710, 4]];
+      const people = [];
+      groups.forEach(([gx, gy, k], g) => {
+        for (let j = 0; j < k; j++) {
+          const a = (j / k) * Math.PI * 2 + g;
+          people.push({ x: gx + Math.cos(a) * 92, y: gy + Math.sin(a) * 48, g, j });
+        }
+      });
+      // conexiones dentro de cada grupo y entre grupos
+      const pairs = [];
+      people.forEach((p, i) => { const q = people.find((o, k) => k > i && o.g === p.g); if (q) pairs.push([p, q, 'in']); });
+      [[0, 5], [3, 9], [6, 12], [10, 15], [2, 13], [7, 16], [1, 11]].forEach(([i, k]) => { if (people[i] && people[k]) pairs.push([people[i], people[k], 'out']); });
+      const lines = pairs.map(([p, q, t], i) => `<path d="M${p.x},${p.y} Q${(p.x + q.x) / 2},${Math.min(p.y, q.y) - (t === 'out' ? 120 : 30)} ${q.x},${q.y}" pathLength="1" class="nw-line nw-${t}" style="--d:${0.6 + i * 0.22}s"/>`).join('');
+      const pulses = pairs.filter(([, , t]) => t === 'out').map(([p, q], i) => `<circle r="5" class="nw-pulse"><animateMotion dur="${2.6 + (i % 3) * 0.5}s" begin="${2 + i * 0.4}s" repeatCount="indefinite" path="M${p.x},${p.y} Q${(p.x + q.x) / 2},${Math.min(p.y, q.y) - 120} ${q.x},${q.y}"/></circle>`).join('');
+      const talkers = people.filter((_, i) => i % 3 === 0);
       el.innerHTML = `${label(C.epilogo.label)}
         <div class="chip-top">${esc(C.epilogo.momento)}</div>
         <svg class="epi-net" viewBox="0 0 1920 1080">
-          ${edges.map(([a, b], i) => `<line x1="${pos[a][0]}" y1="${pos[a][1]}" x2="${pos[b][0]}" y2="${pos[b][1]}" pathLength="1" class="k-line" style="--d:${300 + i * 110}ms"/>`).join('')}
-          <g class="net">${pl}${people.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${3 + (i % 3)}" class="net-dot" style="--d:${(i % 9) * 0.3}s"/>`).join('')}</g>
+          ${ipos.map((p, i) => i ? `<line x1="${ipos[i - 1][0]}" y1="${ipos[i - 1][1]}" x2="${p[0]}" y2="${p[1]}" pathLength="1" class="k-line" style="--d:${200 + i * 90}ms"/>` : '').join('')}
+          ${lines}${pulses}
         </svg>
-        <div class="e-islands">${isl.map((is, i) => `<div class="e-island" style="--x:${pos[i][0]}px;--y:${pos[i][1]}px;--d:${i * 120}ms">${islandSVG(is.icon)}<span>${esc(is.nombre)}</span></div>`).join('')}</div>
+        <div class="e-islands">${isl.map((is, i) => `<div class="e-island" style="--x:${ipos[i][0]}px;--y:${ipos[i][1]}px;--d:${i * 90}ms">${islandSVG(is.icon)}<span>${esc(is.nombre)}</span></div>`).join('')}</div>
+        <div class="nw-people">${people.map((p, i) => `<div class="nw-person" style="--x:${p.x}px;--y:${p.y}px;--d:${0.2 + i * 0.07}s;--h:${(i * 47) % 360}">${personSVG()}</div>`).join('')}</div>
+        <div class="nw-bubbles">${talkers.map((p, i) => `<span class="nw-bubble" style="--x:${p.x}px;--y:${p.y - 70}px;--d:${1.4 + i * 0.9}s"><i></i><i></i><i></i></span>`).join('')}
+          ${people.filter((_, i) => i % 4 === 1).map((p, i) => `<span class="nw-plus" style="--x:${p.x}px;--y:${p.y - 60}px;--d:${2.2 + i * 1.3}s">+1 conexión</span>`).join('')}</div>
+        <div class="nw-count"><b>0</b><span>nuevas conexiones</span></div>
         <p class="remate remate-epi b" data-build="1">${esc(C.epilogo.texto)}</p>`;
     },
-    render(ctx, n) { ctx.stars.setBrightness(1); ctx.el.dataset.phase = n; },
+    render(ctx, n, { instant }) {
+      ctx.stars.setBrightness(1);
+      ctx.el.dataset.phase = n;
+      const b = $(ctx.el, '.nw-count b');
+      if (n === 0) countUp(b, 0, 248, instant ? 0 : 5200, instant ? 0 : 900);
+      else b.textContent = 248;
+    },
   },
 
   /* 11 · FRASE FINAL ------------------------------------------------------- */
@@ -675,12 +712,15 @@ export const SCENES = {
       if (n < 2) { stars.release(); return; }
       const word = $(el, '.final-logo .logo-word');
       const rect = () => word.getBoundingClientRect();
-      if (instant) { stars.formText(C.brand.name, rect, { sizeRatio: 1, duration: 1 }); el.classList.add('show-logo'); return; }
+      if (instant) { stars.release(); el.classList.add('show-logo'); return; }
       ctx.busy(true);
       (async () => {
         stars.formText(C.brand.name, rect, { sizeRatio: 1, duration: ctx.RM ? 1 : 4600 });
         await ctx.sleep(ctx.RM ? 200 : 4400);
         el.classList.add('show-logo');
+        // como en la portada: las estrellas regresan al cielo y queda el logo limpio
+        await ctx.sleep(1800);
+        stars.release();
         ctx.busy(false);
       })();
     },

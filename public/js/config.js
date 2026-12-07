@@ -40,8 +40,8 @@ export const config = {
   /* 1 · LA GRAN IDEA */
   granIdea: {
     label: 'La gran idea',
-    linea1: 'Desde siempre, las estrellas nos han mostrado el rumbo.',
-    linea2: 'Hoy, millones lo han perdido.',
+    linea1: 'El trabajo y la vida cambian más rápido de lo que aprendemos.',
+    linea2: 'Hoy, millones han perdido el rumbo.',
   },
 
   /* 2 · LOS PERSONAJES (tarjetas de jugador) */
@@ -73,11 +73,10 @@ export const config = {
     },
     eugenio: {
       label: 'El guía · Mentor',
-      badge: 'Legendaria',
       nombre: 'Don Eugenio Garza Sada',
       rol: 'Fundador del Tec de Monterrey.',
       img: 'assets/img/eugenio.svg',
-      legado: { k: 'Legado', v: '∞' },
+      stats: [{ k: 'Legado', v: 100 }],
     },
   },
 
@@ -87,7 +86,7 @@ export const config = {
     titulo: 'Un viaje en tres actos',
     nodos: [
       { tag: 'Acto I',   titulo: 'El origen',      emocion: 'Orgullo y pertenencia' },
-      { tag: 'Acto II',  titulo: 'La exploración', emocion: 'Curiosidad y diversión' },
+      { tag: 'Acto II',  titulo: 'La exploración', emocion: 'Curiosidad' },
       { tag: 'Acto III', titulo: 'La revelación',  emocion: 'Asombro' },
       { tag: 'Epílogo',  titulo: 'El nuevo rumbo', emocion: 'Conexión' },
     ],
@@ -107,37 +106,44 @@ export const config = {
     concierge: {
       titulo: 'Grupos de máximo 20 viajeros reciben la bienvenida.',
       grupo: 20,
+      staff: { img: 'assets/img/concierge.svg', etiqueta: 'Concierge · Equipo TEC360' },
     },
     tunel: {
       titulo: 'Los momentos que han marcado nuestro rumbo.',
       voz: 'La mascota narra el viaje…',
-      /* Hitos de la línea del tiempo. VERIFICAR fechas y textos con Comunicación Institucional.
-         `foto`: ruta opcional a una imagen (WebP/JPG). Si se deja vacío, se dibuja un placeholder. */
+      /* Hitos de EDUCACIÓN CONTINUA (Tec de Monterrey · Tecmilenio · TEC360).
+         VERIFICAR fechas y textos con Comunicación Institucional antes del evento.
+         `inst`: institución que se muestra como etiqueta. `foto`: ruta opcional (WebP/JPG); vacío = placeholder. */
       hitos: [
-        { anio: '1943', texto: 'Nace el Tec de Monterrey, impulsado por Don Eugenio Garza Sada.', foto: '' },
-        { anio: '1950', texto: 'Primera universidad fuera de EE. UU. acreditada por SACS.', foto: '' },
-        { anio: '1967', texto: 'Primer campus fuera de Monterrey: Guaymas.', foto: '' },
-        { anio: '1989', texto: 'Desde el Tec, México se conecta por primera vez a Internet.', foto: '' },
-        { anio: '2019', texto: 'Nace el Modelo Tec21: aprender resolviendo retos reales.', foto: '' },
-        { anio: '2026', texto: 'Nace TEC360: rumbo para toda la vida.', foto: '' },
+        { anio: '1989', inst: 'Tec de Monterrey', texto: 'Nace el SEIS: clases vía satélite para llegar más allá del aula.', foto: '' },
+        { anio: '1996', inst: 'Tec de Monterrey', texto: 'Nace la Universidad Virtual: aprender a distancia, también trabajando.', foto: '' },
+        { anio: '2000', inst: 'Tec de Monterrey', texto: 'Primeras maestrías en línea para profesionistas de México y Latinoamérica.', foto: '' },
+        { anio: '2002', inst: 'Tecmilenio', texto: 'Nace Tecmilenio: educación flexible, enfocada en empleabilidad y bienestar.', foto: '' },
+        { anio: '2022', inst: 'Tecmilenio', texto: '20 años y más de 140 mil egresados con competencias para la vida.', foto: '' },
+        { anio: '2026', inst: 'TEC360', texto: 'Nace TEC360: rumbo para cada persona, en cada etapa de su vida.', foto: '' },
       ],
+
     },
   },
 
   /* 5 · ACTO II · LA EXPLORACIÓN */
   exploracion: {
     label: 'Acto II · La exploración',
-    emocion: 'Curiosidad y diversión',
+    emocion: 'Curiosidad',
     pregunta: '¿Y ahora qué sigue?',
-    remate: 'El invitado juega… sin saber todavía qué está armando.',
+    remate: 'El invitado descubre… sin saber todavía qué está armando.',
     nota: { hora: '5:45 PM', texto: 'Se abren las puertas del Ágora · videos TEC360' },
-    /* Islas de experiencia (placeholders). icon: brujula | red | chispa | trofeo | brote */
+    /* Playground 360 · islas de experiencia.
+       icon: robot | birrete | esfera | espejo | busqueda | microfono | chat */
+    playground: { titulo: 'Playground 360', etiqueta: 'Islas de experiencias' },
     islas: [
-      { nombre: 'Descubre', icon: 'brujula', xp: 120 },
-      { nombre: 'Conecta',  icon: 'red',     xp: 150 },
-      { nombre: 'Crea',     icon: 'chispa',  xp: 180 },
-      { nombre: 'Reta',     icon: 'trofeo',  xp: 200 },
-      { nombre: 'Crece',    icon: 'brote',   xp: 160 },
+      { nombre: 'Avatares del Futuro', icon: 'robot' },
+      { nombre: 'Masterclasses',       icon: 'birrete' },
+      { nombre: 'Esfera 360',          icon: 'esfera' },
+      { nombre: 'Espejo del Futuro',   icon: 'espejo' },
+      { nombre: 'Search Bar',          icon: 'busqueda' },
+      { nombre: 'Podcast',             icon: 'microfono' },
+      { nombre: 'Chatbot de atención', icon: 'chat' },
     ],
   },
 
@@ -165,6 +171,11 @@ export const config = {
     cuenta: ['3', '2', '1'],
     gigante: ['Todo lo que viviste hoy…', 'era TEC360.'],
     invitados: 48, // mini tarjetas de fondo
+    rumbo: {
+      titulo: 'Rumbo: 100.',
+      texto: 'Ella y su organización ya tienen dónde aprender, en cada etapa de su vida.',
+      chips: ['Personal', 'Profesional', 'Toda la vida'],
+    },
   },
 
   /* 9 · ACTO III · CIERRE · LA MÁQUINA DE ESCRIBIR */
@@ -173,14 +184,14 @@ export const config = {
     cita: 'dignidad', // clave de `quotes`
     pausaMs: 1500,
     continuacion: '…y seguimos comprometidos con mejorar la vida de las personas. Gracias, Don Eugenio.',
-    firma: '— Tec de Monterrey · TEC360',
+    firma: '— TEC360',
   },
 
   /* 10 · EPÍLOGO */
   epilogo: {
     label: 'Epílogo · El nuevo rumbo',
     momento: 'Networking',
-    texto: 'Ahora saben que son TEC360, y las viven distinto.',
+    texto: 'Ya no son invitados: ahora forman parte de la comunidad TEC360.',
   },
 
   /* 11 · FRASE FINAL */
@@ -193,6 +204,6 @@ export const config = {
   timing: {
     transicion: 850,
     tecleo: 42,          // ms por carácter en la máquina de escribir
-    hitoMs: 1900,        // duración de cada hito en el túnel
+    hitoMs: 4200,        // tiempo de cada hito en el túnel (más alto = más lento)
   },
 };

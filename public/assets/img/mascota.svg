@@ -1,32 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img" aria-label="Mascota TEC360">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 580" role="img" aria-label="Mascota TEC360">
   <defs>
-    <radialGradient id="body" cx="40%" cy="32%" r="75%">
-      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#EAF4FB"/><stop offset="1" stop-color="#C9DFEE"/>
-    </radialGradient>
-    <linearGradient id="scarf" x1="0" x2="1"><stop offset="0" stop-color="#4F98CF"/><stop offset="1" stop-color="#7CC0EC"/></linearGradient>
-    <radialGradient id="eye" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#A8D8F5"/><stop offset=".55" stop-color="#6CB4E4"/><stop offset="1" stop-color="#2F6E9F"/></radialGradient>
-    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <radialGradient id="mHead" cx="42%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".65" stop-color="#EEF4F9"/><stop offset="1" stop-color="#CFDDE8"/></radialGradient>
+    <linearGradient id="mBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#EDF3F8"/><stop offset="1" stop-color="#C9D8E4"/></linearGradient>
+    <radialGradient id="mIris" cx="45%" cy="40%" r="62%"><stop offset="0" stop-color="#5CC2E6"/><stop offset=".7" stop-color="#1E8FC0"/><stop offset="1" stop-color="#14698F"/></radialGradient>
+    <linearGradient id="mSash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4CC0E3"/><stop offset="1" stop-color="#2AA6D2"/></linearGradient>
+    <filter id="mSoft"><feGaussianBlur stdDeviation="5"/></filter>
   </defs>
-  <ellipse cx="200" cy="420" rx="110" ry="12" fill="#6CB4E4" opacity=".25" filter="url(#soft)"/>
-  <!-- antena con estrella -->
-  <path d="M200 92 C 196 70, 206 52, 222 40" stroke="#DCEBF5" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <path d="M226 22 l6 12 13 2 -9 9 2 13 -12 -6 -12 6 2 -13 -9 -9 13 -2z" fill="#A8D8F5"/>
-  <!-- brazos -->
-  <path d="M92 250 C 60 260, 50 300, 70 318" stroke="#E3EFF8" stroke-width="30" fill="none" stroke-linecap="round"/>
-  <path d="M308 250 C 345 236, 360 200, 352 178" stroke="#E3EFF8" stroke-width="30" fill="none" stroke-linecap="round"/>
+  <ellipse cx="200" cy="566" rx="90" ry="10" fill="#0B141B" opacity=".35" filter="url(#mSoft)"/>
+  <!-- piernas -->
+  <path d="M168 430 L160 556 Q172 566 184 556 L196 440 Z" fill="url(#mBody)"/>
+  <path d="M206 440 L214 556 Q228 566 240 556 L236 430 Z" fill="#E4ECF3"/>
+  <!-- brazo en la cadera -->
+  <path d="M158 318 C 126 340, 118 384, 140 410 C 150 420, 164 414, 168 402" fill="none" stroke="#E9F0F6" stroke-width="22" stroke-linecap="round"/>
+  <!-- brazo saludando -->
+  <path d="M236 322 C 270 314, 300 284, 316 246" fill="none" stroke="#E9F0F6" stroke-width="22" stroke-linecap="round"/>
+  <path d="M302 254 C 300 232, 312 218, 324 222 C 332 210, 348 216, 342 234 C 340 248, 326 262, 312 262 Z" fill="#F1F6FA"/>
   <!-- cuerpo -->
-  <path d="M200 88 C 300 88, 330 170, 330 260 C 330 350, 280 405, 200 405 C 120 405, 70 350, 70 260 C 70 170, 100 88, 200 88 Z" fill="url(#body)"/>
-  <!-- pies -->
-  <ellipse cx="155" cy="404" rx="38" ry="16" fill="#DCEBF5"/><ellipse cx="245" cy="404" rx="38" ry="16" fill="#DCEBF5"/>
+  <path d="M200 280 C 244 280, 246 330, 244 390 C 242 440, 236 456, 200 456 C 164 456, 156 440, 156 390 C 154 330, 156 280, 200 280 Z" fill="url(#mBody)"/>
+  <!-- banda azul -->
+  <path d="M222 286 C 236 330, 230 380, 214 430 C 200 474, 178 520, 150 560 L 166 566 C 196 528, 220 480, 234 432 C 250 378, 250 328, 236 284 Z" fill="url(#mSash)"/>
+  <!-- cabello: tres picos -->
+  <path d="M120 120 C 110 80, 120 52, 148 40 C 146 66, 152 84, 166 96 Z" fill="#E4ECF3"/>
+  <path d="M176 92 C 178 52, 200 24, 236 16 C 222 40, 222 64, 232 86 Z" fill="#EDF3F8"/>
+  <path d="M236 98 C 248 62, 276 44, 312 46 C 290 62, 284 84, 288 108 C 300 116, 314 118, 326 120 C 300 134, 270 128, 252 116 Z" fill="#E4ECF3"/>
+  <!-- cabeza -->
+  <circle cx="204" cy="180" r="118" fill="url(#mHead)"/>
+  <!-- cejas -->
+  <path d="M132 120 Q 156 106 180 116" stroke="#2AA6D2" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M232 116 Q 258 106 282 122" stroke="#2AA6D2" stroke-width="8" fill="none" stroke-linecap="round"/>
   <!-- ojos -->
-  <ellipse cx="158" cy="196" rx="30" ry="36" fill="url(#eye)"/><ellipse cx="242" cy="196" rx="30" ry="36" fill="url(#eye)"/>
-  <circle cx="168" cy="182" r="10" fill="#fff"/><circle cx="252" cy="182" r="10" fill="#fff"/>
-  <circle cx="150" cy="210" r="4" fill="#fff" opacity=".8"/><circle cx="234" cy="210" r="4" fill="#fff" opacity=".8"/>
-  <!-- mejillas y sonrisa -->
-  <ellipse cx="122" cy="240" rx="14" ry="8" fill="#A8D8F5" opacity=".55"/><ellipse cx="278" cy="240" rx="14" ry="8" fill="#A8D8F5" opacity=".55"/>
-  <path d="M184 244 Q 200 260 216 244" stroke="#2F6E9F" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <!-- bufanda -->
-  <path d="M86 284 C 140 316, 260 316, 314 284 L 318 318 C 260 350, 140 350, 82 318 Z" fill="url(#scarf)"/>
-  <path d="M236 320 C 250 360, 246 390, 270 410 L 300 396 C 280 376, 280 350, 270 318 Z" fill="#4F98CF"/>
-  <path d="M110 300 L 300 300" stroke="#A8D8F5" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity=".7"/>
+  <circle cx="160" cy="178" r="44" fill="#FFFFFF"/><circle cx="254" cy="178" r="44" fill="#FFFFFF"/>
+  <circle cx="164" cy="182" r="30" fill="url(#mIris)"/><circle cx="250" cy="182" r="30" fill="url(#mIris)"/>
+  <circle cx="166" cy="184" r="15" fill="#0D3A52"/><circle cx="248" cy="184" r="15" fill="#0D3A52"/>
+  <circle cx="156" cy="172" r="7" fill="#fff"/><circle cx="240" cy="172" r="7" fill="#fff"/>
+  <!-- sonrisa -->
+  <path d="M190 236 Q 208 254 226 236 Q 208 244 190 236 Z" fill="#2AA6D2" stroke="#2AA6D2" stroke-width="4" stroke-linejoin="round"/>
 </svg>

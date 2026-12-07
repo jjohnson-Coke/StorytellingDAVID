@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" role="img" aria-label="Concierge del equipo TEC360">
+  <defs>
+    <linearGradient id="cB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6CB4E4"/><stop offset="1" stop-color="#3A78AE"/></linearGradient>
+    <linearGradient id="cH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8D8F5"/><stop offset="1" stop-color="#6CB4E4"/></linearGradient>
+  </defs>
+  <!-- cabeza -->
+  <circle cx="160" cy="100" r="58" fill="url(#cH)"/>
+  <!-- diadema con micrófono (staff) -->
+  <path d="M100 98 C 100 46, 220 46, 220 98" fill="none" stroke="#0F1E28" stroke-width="9" stroke-linecap="round"/>
+  <rect x="90" y="88" width="20" height="34" rx="9" fill="#0F1E28"/><rect x="210" y="88" width="20" height="34" rx="9" fill="#0F1E28"/>
+  <path d="M104 120 C 108 150, 126 160, 146 160" fill="none" stroke="#0F1E28" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="148" cy="160" r="7" fill="#0F1E28"/>
+  <!-- cuerpo -->
+  <path d="M40 380 C 44 260, 92 196, 160 196 C 228 196, 276 260, 280 380 Z" fill="url(#cB)"/>
+  <!-- cordón y gafete -->
+  <path d="M124 204 L 160 272 L 196 204" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" opacity=".9"/>
+  <rect x="120" y="268" width="80" height="96" rx="12" fill="#FFFFFF"/>
+  <rect x="120" y="268" width="80" height="26" rx="12" fill="#0F1E28"/>
+  <rect x="120" y="282" width="80" height="12" fill="#0F1E28"/>
+  <text x="160" y="287" text-anchor="middle" font-family="Outfit, sans-serif" font-size="14" font-weight="700" fill="#A8D8F5">STAFF</text>
+  <circle cx="160" cy="316" r="13" fill="#6CB4E4"/>
+  <text x="160" y="352" text-anchor="middle" font-family="Outfit, sans-serif" font-size="15" font-weight="700" fill="#0F1E28">TEC<tspan fill="#3A78AE">360</tspan></text>
+</svg>
