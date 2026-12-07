@@ -174,7 +174,7 @@ export const SCENES = {
       const rect = () => word.getBoundingClientRect();
       if (instant) {
         stars.reveal(0);
-        stars.formText(C.brand.name, rect, { sizeRatio: 1, duration: 1 });
+        stars.release();
         el.classList.add('show-logo', 'show-sub');
         return;
       }
@@ -192,6 +192,9 @@ export const SCENES = {
         el.classList.add('show-logo');
         await ctx.sleep(1100);
         el.classList.add('show-sub');
+        // las estrellas que formaron las letras regresan al cielo: queda el logo limpio
+        await ctx.sleep(700);
+        stars.release();
         ctx.busy(false);
       })();
     },
