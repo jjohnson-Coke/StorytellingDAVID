@@ -169,7 +169,8 @@ export const SCENES = {
 
   /* 0 · PORTADA ------------------------------------------------------------ */
   portada: {
-    steps: 0,
+    // Paso 0: negro total, esperando. El primer clic (o →) arranca la animación.
+    steps: 1,
     build(el) {
       el.innerHTML = `<div class="cover">
         <div class="logo" aria-label="${esc(C.brand.name)}">
@@ -183,6 +184,12 @@ export const SCENES = {
       const { el, stars } = ctx;
       const word = $(el, '.logo-word');
       const rect = () => word.getBoundingClientRect();
+      if (n === 0) {
+        el.classList.remove('show-logo', 'show-sub');
+        stars.release();
+        stars.hideAll();
+        return;
+      }
       if (instant) {
         stars.reveal(0);
         stars.release();
@@ -193,7 +200,7 @@ export const SCENES = {
       ctx.busy(true);
       (async () => {
         stars.hideAll();
-        await ctx.sleep(500);
+        await ctx.sleep(200);
         stars.reveal(2600);
         await ctx.sleep(2700);
         await document.fonts.ready;

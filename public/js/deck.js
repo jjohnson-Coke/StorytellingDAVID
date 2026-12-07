@@ -121,6 +121,7 @@ function go(i, n = 0, { jump = false, instant: forceInstant = false } = {}) {
 
   // estado base del universo; cada escena lo ajusta
   stars.setWarp(false); stars.setScatter(false); stars.release(); stars.setBrightness(1); stars.setSpeed(0.012);
+  if (prev) stars.reveal(0);
   if (prev && dir > 0) stars.push(0.18);
 
   cur = i; step = n;

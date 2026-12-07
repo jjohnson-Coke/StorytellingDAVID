@@ -42,6 +42,7 @@ Para cambiar las ilustraciones, reemplaza los SVG de `public/assets/img/` por lo
 | Primera / última | Inicio / Fin |
 | Ayuda | ? |
 
+- La portada empieza en negro y la animación arranca con el **primer avance** (clic, → o el clicker).
 - Los clickers de presentación (PageUp/PageDown) funcionan sin configurar nada.
 - Si hay una animación larga en curso (máquina de escribir, túnel, revelación), el primer avance la **completa** y el siguiente continúa.
 - **Deep linking:** la URL refleja la escena (`/#/revelacion`). También acepta números (`/#/8`) y un build (`/#/8/3`).
