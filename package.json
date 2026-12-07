@@ -1,0 +1,13 @@
+{
+  "name": "tec360-storytelling",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TEC360 · El rumbo — pitch narrativo del evento de lanzamiento (sitio estático en Cloudflare Workers)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
+  }
+}

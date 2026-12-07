@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img" aria-label="Protagonista TEC360">
+  <defs>
+    <linearGradient id="blusa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6CB4E4"/><stop offset="1" stop-color="#3A78AE"/></linearGradient>
+    <linearGradient id="pelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2430"/><stop offset="1" stop-color="#18141C"/></linearGradient>
+    <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2AE88"/><stop offset="1" stop-color="#CF9672"/></linearGradient>
+  </defs>
+  <!-- cabello (atrás) -->
+  <path d="M110 170 C 100 80, 170 48, 210 52 C 280 56, 312 110, 300 190 C 296 240, 310 290, 320 320 L 92 320 C 104 280, 116 230, 110 170 Z" fill="url(#pelo)"/>
+  <!-- cuello -->
+  <path d="M176 250 L 224 250 L 228 300 L 172 300 Z" fill="#C98E6A"/>
+  <!-- blusa -->
+  <path d="M60 440 C 64 360, 110 300, 170 290 L 200 330 L 230 290 C 290 300, 336 360, 340 440 Z" fill="url(#blusa)"/>
+  <path d="M170 290 L 200 330 L 230 290" fill="none" stroke="#A8D8F5" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M120 330 C 130 370, 128 410, 122 440" stroke="#2F6E9F" stroke-width="3" fill="none" opacity=".6"/>
+  <!-- rostro -->
+  <path d="M138 160 C 138 108, 170 86, 202 86 C 238 86, 264 112, 264 162 C 264 220, 234 262, 200 262 C 166 262, 138 220, 138 160 Z" fill="url(#piel)"/>
+  <!-- flequillo / cabello frontal -->
+  <path d="M132 168 C 128 100, 180 70, 220 78 C 262 86, 280 128, 270 176 C 256 132, 222 112, 186 116 C 166 130, 150 150, 132 168 Z" fill="url(#pelo)"/>
+  <!-- cejas y ojos -->
+  <path d="M160 160 Q 174 152 188 158" stroke="#2B2430" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M214 158 Q 228 152 242 160" stroke="#2B2430" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="175" cy="182" rx="8" ry="10" fill="#241E28"/><ellipse cx="228" cy="182" rx="8" ry="10" fill="#241E28"/>
+  <circle cx="178" cy="178" r="3" fill="#fff"/><circle cx="231" cy="178" r="3" fill="#fff"/>
+  <!-- nariz, mejillas, boca -->
+  <path d="M202 192 Q 198 210 206 214" stroke="#B57D5C" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="160" cy="210" rx="12" ry="7" fill="#E58D80" opacity=".35"/><ellipse cx="244" cy="210" rx="12" ry="7" fill="#E58D80" opacity=".35"/>
+  <path d="M186 228 Q 202 240 218 228" stroke="#9E4F4A" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- arete -->
+  <circle cx="140" cy="200" r="4" fill="#A8D8F5"/>
+</svg>

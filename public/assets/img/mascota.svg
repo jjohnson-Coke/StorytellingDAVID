@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img" aria-label="Mascota TEC360">
+  <defs>
+    <radialGradient id="body" cx="40%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#EAF4FB"/><stop offset="1" stop-color="#C9DFEE"/>
+    </radialGradient>
+    <linearGradient id="scarf" x1="0" x2="1"><stop offset="0" stop-color="#4F98CF"/><stop offset="1" stop-color="#7CC0EC"/></linearGradient>
+    <radialGradient id="eye" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#A8D8F5"/><stop offset=".55" stop-color="#6CB4E4"/><stop offset="1" stop-color="#2F6E9F"/></radialGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <ellipse cx="200" cy="420" rx="110" ry="12" fill="#6CB4E4" opacity=".25" filter="url(#soft)"/>
+  <!-- antena con estrella -->
+  <path d="M200 92 C 196 70, 206 52, 222 40" stroke="#DCEBF5" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M226 22 l6 12 13 2 -9 9 2 13 -12 -6 -12 6 2 -13 -9 -9 13 -2z" fill="#A8D8F5"/>
+  <!-- brazos -->
+  <path d="M92 250 C 60 260, 50 300, 70 318" stroke="#E3EFF8" stroke-width="30" fill="none" stroke-linecap="round"/>
+  <path d="M308 250 C 345 236, 360 200, 352 178" stroke="#E3EFF8" stroke-width="30" fill="none" stroke-linecap="round"/>
+  <!-- cuerpo -->
+  <path d="M200 88 C 300 88, 330 170, 330 260 C 330 350, 280 405, 200 405 C 120 405, 70 350, 70 260 C 70 170, 100 88, 200 88 Z" fill="url(#body)"/>
+  <!-- pies -->
+  <ellipse cx="155" cy="404" rx="38" ry="16" fill="#DCEBF5"/><ellipse cx="245" cy="404" rx="38" ry="16" fill="#DCEBF5"/>
+  <!-- ojos -->
+  <ellipse cx="158" cy="196" rx="30" ry="36" fill="url(#eye)"/><ellipse cx="242" cy="196" rx="30" ry="36" fill="url(#eye)"/>
+  <circle cx="168" cy="182" r="10" fill="#fff"/><circle cx="252" cy="182" r="10" fill="#fff"/>
+  <circle cx="150" cy="210" r="4" fill="#fff" opacity=".8"/><circle cx="234" cy="210" r="4" fill="#fff" opacity=".8"/>
+  <!-- mejillas y sonrisa -->
+  <ellipse cx="122" cy="240" rx="14" ry="8" fill="#A8D8F5" opacity=".55"/><ellipse cx="278" cy="240" rx="14" ry="8" fill="#A8D8F5" opacity=".55"/>
+  <path d="M184 244 Q 200 260 216 244" stroke="#2F6E9F" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- bufanda -->
+  <path d="M86 284 C 140 316, 260 316, 314 284 L 318 318 C 260 350, 140 350, 82 318 Z" fill="url(#scarf)"/>
+  <path d="M236 320 C 250 360, 246 390, 270 410 L 300 396 C 280 376, 280 350, 270 318 Z" fill="#4F98CF"/>
+  <path d="M110 300 L 300 300" stroke="#A8D8F5" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity=".7"/>
+</svg>

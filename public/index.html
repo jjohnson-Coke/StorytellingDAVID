@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B141B">
+  <title>TEC360 · El rumbo</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/stars.js">
+  <link rel="modulepreload" href="js/scenes.js">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <main id="viewport">
+    <div id="stage" aria-live="polite"></div>
+  </main>
+
+  <div id="progress" aria-hidden="true"><i></i></div>
+
+  <button id="fs" class="ctrl" type="button" aria-label="Pantalla completa" title="Pantalla completa (F)">
+    <svg class="ic-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    <svg class="ic-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+  </button>
+
+  <nav id="dots" class="ctrl" aria-label="Escenas"></nav>
+
+  <div id="help" role="dialog" aria-label="Atajos">
+    <p><kbd>→</kbd> <kbd>Espacio</kbd> <kbd>AvPág</kbd> avanzar · <kbd>←</kbd> <kbd>RePág</kbd> regresar</p>
+    <p><kbd>F</kbd> pantalla completa · <kbd>B</kbd> pantalla negra · <kbd>Inicio</kbd>/<kbd>Fin</kbd> · <kbd>?</kbd> ayuda</p>
+  </div>
+  <div id="blackout" aria-hidden="true"></div>
+
+  <noscript><p style="color:#fff;font-family:sans-serif;text-align:center;margin-top:40vh">Esta presentación necesita JavaScript.</p></noscript>
+  <script type="module" src="js/deck.js"></script>
+</body>
+</html>

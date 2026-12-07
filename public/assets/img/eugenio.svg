@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img" aria-label="Don Eugenio Garza Sada (silueta)">
+  <defs>
+    <linearGradient id="sil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D3344"/><stop offset="1" stop-color="#0F1E28"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DDA2"/><stop offset=".5" stop-color="#A8D8F5"/><stop offset="1" stop-color="#E8C77A"/></linearGradient>
+    <filter id="g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <!-- silueta respetuosa: cabeza, hombros, saco, corbata (sin rasgos) -->
+  <g filter="url(#g)">
+    <path d="M200 70 C 244 70, 268 104, 266 150 C 264 196, 238 236, 200 236 C 162 236, 136 196, 134 150 C 132 104, 156 70, 200 70 Z" fill="url(#sil)" stroke="url(#rim)" stroke-width="3"/>
+    <path d="M178 232 L 222 232 L 226 270 L 174 270 Z" fill="url(#sil)" stroke="url(#rim)" stroke-width="2"/>
+    <path d="M48 440 C 54 340, 110 282, 172 266 L 200 300 L 228 266 C 290 282, 346 340, 352 440 Z" fill="url(#sil)" stroke="url(#rim)" stroke-width="3"/>
+  </g>
+  <path d="M172 266 L 200 300 L 228 266" fill="none" stroke="#E8C77A" stroke-width="2.5" opacity=".9"/>
+  <path d="M200 300 L 190 318 L 200 420 L 210 318 Z" fill="#6CB4E4" opacity=".55" stroke="#A8D8F5" stroke-width="1.5"/>
+  <path d="M172 266 L 140 330 L 186 380" fill="none" stroke="#E8C77A" stroke-width="2" opacity=".6"/>
+  <path d="M228 266 L 260 330 L 214 380" fill="none" stroke="#E8C77A" stroke-width="2" opacity=".6"/>
+</svg>
