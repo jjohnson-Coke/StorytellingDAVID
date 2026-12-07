@@ -52,7 +52,7 @@ export const config = {
       label: 'El compañero · Apoyo',
       nombre: 'La mascota',
       rol: 'Acompaña a la heroína y le da herramientas.',
-      img: 'assets/img/mascota.svg',
+      img: 'assets/img/mascota-v2.svg',
       stats: [
         { k: 'Acompañar', v: 95 },
         { k: 'Soluciones', v: 90 },
@@ -75,7 +75,7 @@ export const config = {
       label: 'El guía · Mentor',
       nombre: 'Don Eugenio Garza Sada',
       rol: 'Fundador del Tec de Monterrey.',
-      img: 'assets/img/eugenio.svg',
+      img: 'assets/img/eugenio-v2.svg',
       stats: [{ k: 'Legado', v: 100 }],
     },
   },
@@ -191,7 +191,7 @@ export const config = {
   epilogo: {
     label: 'Epílogo · El nuevo rumbo',
     momento: 'Networking',
-    texto: 'Ya no son invitados: ahora forman parte de la comunidad TEC360.',
+    texto: 'Ahora forman parte de la comunidad TEC360.',
   },
 
   /* 11 · FRASE FINAL */

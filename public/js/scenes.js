@@ -681,15 +681,11 @@ export const SCENES = {
         <div class="nw-people">${people.map((p, i) => `<div class="nw-person" style="--x:${p.x}px;--y:${p.y}px;--d:${0.2 + i * 0.07}s;--h:${(i * 47) % 360}">${personSVG()}</div>`).join('')}</div>
         <div class="nw-bubbles">${talkers.map((p, i) => `<span class="nw-bubble" style="--x:${p.x}px;--y:${p.y - 70}px;--d:${1.4 + i * 0.9}s"><i></i><i></i><i></i></span>`).join('')}
           ${people.filter((_, i) => i % 4 === 1).map((p, i) => `<span class="nw-plus" style="--x:${p.x}px;--y:${p.y - 60}px;--d:${2.2 + i * 1.3}s">+1 conexión</span>`).join('')}</div>
-        <div class="nw-count"><b>0</b><span>nuevas conexiones</span></div>
         <p class="remate remate-epi b" data-build="1">${esc(C.epilogo.texto)}</p>`;
     },
     render(ctx, n, { instant }) {
       ctx.stars.setBrightness(1);
       ctx.el.dataset.phase = n;
-      const b = $(ctx.el, '.nw-count b');
-      if (n === 0) countUp(b, 0, 248, instant ? 0 : 5200, instant ? 0 : 900);
-      else b.textContent = 248;
     },
   },
 

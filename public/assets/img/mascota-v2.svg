@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Mascota TEC360">
+  <defs>
+    <radialGradient id="mHead" cx="40%" cy="34%" r="72%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#EEF3F8"/><stop offset="1" stop-color="#C7D5E1"/></radialGradient>
+    <linearGradient id="mBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4F8FB"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D7E3"/></linearGradient>
+    <linearGradient id="mHair" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#DCE6EF"/><stop offset="1" stop-color="#F7FAFC"/></linearGradient>
+    <radialGradient id="mIris" cx="45%" cy="38%" r="65%"><stop offset="0" stop-color="#58C3E8"/><stop offset=".65" stop-color="#1B8EC1"/><stop offset="1" stop-color="#11678F"/></radialGradient>
+    <linearGradient id="mSash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43BCE2"/><stop offset="1" stop-color="#259FCD"/></linearGradient>
+    <filter id="mSoft"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <ellipse cx="196" cy="588" rx="96" ry="9" fill="#0B141B" opacity=".35" filter="url(#mSoft)"/>
+
+  <!-- brazo en la cadera (izquierda) -->
+  <path d="M150 330 C 120 350, 112 396, 128 424 C 136 438, 152 436, 156 420" fill="none" stroke="#E6EEF5" stroke-width="24" stroke-linecap="round"/>
+  <ellipse cx="156" cy="414" rx="13" ry="17" fill="#EEF3F8"/>
+
+  <!-- brazo saludando (derecha) -->
+  <path d="M238 340 C 276 328, 304 300, 318 262" fill="none" stroke="#E9F0F6" stroke-width="24" stroke-linecap="round"/>
+  <path d="M300 268 C 292 246, 300 226, 316 222 C 318 206, 330 198, 338 206 C 344 196, 360 200, 356 216 C 354 236, 344 258, 326 268 C 316 274, 304 274, 300 268 Z" fill="#F3F7FA"/>
+  <path d="M318 222 C 322 232, 322 240, 320 246" fill="none" stroke="#C9D7E3" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- cuerpo + piernas en una sola pieza -->
+  <path d="M196 300 C 230 300, 244 330, 246 380 C 248 430, 244 470, 240 510 L 236 572 C 236 582, 218 584, 214 574 L 206 500 L 198 500 L 188 574 C 184 584, 164 582, 164 572 L 160 510 C 154 470, 150 430, 152 380 C 154 330, 164 300, 196 300 Z" fill="url(#mBody)"/>
+  <path d="M202 500 L 202 470" stroke="#C9D7E3" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- banda azul: del cuello cruza en diagonal y cae hasta el piso -->
+  <path d="M222 304 C 236 350, 232 400, 218 450 C 206 494, 184 540, 152 586 L 170 592 C 202 548, 224 500, 236 454 C 250 402, 252 352, 238 300 Z" fill="url(#mSash)"/>
+
+  <!-- cabello: tres mechones en punta, peinados hacia la derecha -->
+  <path d="M118 150 C 102 108, 108 72, 136 50 C 134 82, 146 104, 170 118 Z" fill="url(#mHair)"/>
+  <path d="M170 110 C 168 66, 192 30, 236 18 C 216 46, 214 76, 226 104 Z" fill="url(#mHair)"/>
+  <path d="M222 112 C 238 70, 272 46, 318 48 C 290 66, 280 92, 284 118 C 300 126, 320 128, 338 124 C 312 146, 272 146, 246 134 Z" fill="url(#mHair)"/>
+
+  <!-- cabeza -->
+  <circle cx="200" cy="196" r="122" fill="url(#mHead)"/>
+
+  <!-- cejas -->
+  <path d="M128 136 Q 152 122 178 132" stroke="#27A3D0" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M224 132 Q 250 122 276 136" stroke="#27A3D0" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+  <!-- ojos -->
+  <circle cx="153" cy="196" r="44" fill="#FFFFFF"/><circle cx="247" cy="196" r="44" fill="#FFFFFF"/>
+  <circle cx="157" cy="200" r="33" fill="url(#mIris)"/><circle cx="243" cy="200" r="33" fill="url(#mIris)"/>
+  <circle cx="159" cy="202" r="17" fill="#0C3550"/><circle cx="241" cy="202" r="17" fill="#0C3550"/>
+  <circle cx="148" cy="188" r="8" fill="#fff"/><circle cx="232" cy="188" r="8" fill="#fff"/>
+
+  <!-- sonrisa -->
+  <path d="M182 252 C 192 268, 214 268, 224 252 Z" fill="#27A3D0"/>
+  <path d="M190 262 C 198 266, 208 266, 216 262" stroke="#8FD6EF" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
