@@ -75,7 +75,7 @@ Al terminar, Wrangler muestra la URL `https://tec360-storytelling.<tu-subdominio
 En CI o en una máquina sin navegador, en lugar de `wrangler login` define `CLOUDFLARE_API_TOKEN` (un token con permiso *Workers Scripts: Edit*) y `CLOUDFLARE_ACCOUNT_ID`.
 
 ### Redeployar
-Edita lo que necesites y vuelve a correr `npm run deploy`. El `index.html` se sirve con `no-cache`, y CSS y JS se revalidan a los 5 minutos, así que los cambios se ven casi de inmediato. Las fuentes e imágenes llevan caché de un año: **si reemplazas una imagen, cámbiale el nombre** (por ejemplo `mascota-v2.svg`) y actualiza la ruta en `config.js`.
+Edita lo que necesites y vuelve a correr `npm run deploy`. `index.html`, CSS y JS se sirven con `no-cache`, así que los cambios se ven en cuanto recargas. Las fuentes e imágenes llevan caché de un año: **si reemplazas una imagen, cámbiale el nombre** (por ejemplo `mascota-v2.svg`) y actualiza la ruta en `config.js`.
 
 ### Dominio propio
 1. El dominio debe estar en la misma cuenta de Cloudflare (zona activa).

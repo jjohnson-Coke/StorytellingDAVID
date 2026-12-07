@@ -10,11 +10,12 @@
 /index.html
   Cache-Control: no-cache, must-revalidate
 
-# CSS y JS: se revalidan (no llevan hash en el nombre), con ventana corta.
+# CSS y JS: siempre se revalidan (son ligeros y no llevan hash en el nombre),
+# así cada redeploy se ve de inmediato.
 /css/*
-  Cache-Control: public, max-age=300, must-revalidate
+  Cache-Control: no-cache, must-revalidate
 /js/*
-  Cache-Control: public, max-age=300, must-revalidate
+  Cache-Control: no-cache, must-revalidate
 
 # Fuentes e imágenes: caché larga.
 /assets/*
