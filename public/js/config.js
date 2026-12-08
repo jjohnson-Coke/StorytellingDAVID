@@ -15,6 +15,7 @@
 export const quotes = {
   sencillez: 'Los grandes proyectos siempre deben de comenzar de la manera más sencilla.',
   dignidad: 'El respeto a la dignidad humana está por encima de cualquier consideración económica.',
+  educacion: 'La dedicación beneficia al individuo, a las empresas y a la sociedad entera…La educación lo puede todo.',
   firma: '— Don Eugenio Garza Sada',
 };
 
@@ -160,7 +161,9 @@ export const config = {
   /* 7 · ACTO III · MOMENTO 2 · EL PROBLEMA */
   problema: {
     label: 'Acto III · El problema',
-    texto: 'Personas y organizaciones sin rumbo. No saben qué sigue.',
+    texto: 'La IA y la automatización cambian el trabajo. Personas y organizaciones no saben qué sigue.',
+    /* Fuerzas del reto actual que flotan alrededor de las personas sin rumbo */
+    retos: ['Inteligencia artificial', 'Habilidades que caducan', 'Trabajos que se transforman', 'Carreras más largas', 'Equipos por reconvertir'],
     viaje: 'Ella y su compañero emprenden el viaje para activar TEC360.',
   },
 
@@ -169,7 +172,7 @@ export const config = {
     label: 'Acto III · La revelación',
     emocion: 'Asombro',
     cuenta: ['3', '2', '1'],
-    gigante: ['Todo lo que viviste hoy…', 'era TEC360.'],
+    gigante: ['Todo lo que viviste hoy…', 'es TEC360.'],
     invitados: 48, // mini tarjetas de fondo
     rumbo: {
       titulo: 'Rumbo: 100.',
@@ -181,7 +184,7 @@ export const config = {
   /* 9 · ACTO III · CIERRE · LA MÁQUINA DE ESCRIBIR */
   cierre: {
     label: 'Acto III · Cierre',
-    cita: 'dignidad', // clave de `quotes`
+    cita: 'educacion', // clave de `quotes`
     pausaMs: 1500,
     continuacion: '…y seguimos comprometidos con mejorar la vida de las personas. Gracias, Don Eugenio.',
     firma: '— TEC360',

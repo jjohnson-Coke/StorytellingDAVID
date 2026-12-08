@@ -493,6 +493,7 @@ export const SCENES = {
       const people = [[260, 520, 1.1], [520, 360, 0.7], [760, 560, 1.25], [1010, 330, 0.8], [1240, 540, 1.05], [1500, 380, 0.75], [1700, 560, 1.15], [400, 700, 0.6], [1380, 720, 0.6]];
       el.innerHTML = `${label(P.label)}
         <div class="lost-people">${people.map(([x, y, s], i) => `<div class="lost" style="--x:${x}px;--y:${y}px;--s:${s};--i:${i}">${compassSVG()}${personSVG()}</div>`).join('')}</div>
+        <div class="retos">${(P.retos || []).map((r, i) => `<span class="reto" style="--x:${[330, 960, 1590, 640, 1280][i % 5]}px;--y:${[150, 150, 150, 235, 235][i % 5]}px;--i:${i}">${esc(r)}</span>`).join('')}</div>
         <p class="problem-text b" data-build="1">${esc(P.texto)}</p>
         <div class="journey">
           <svg class="journey-path" viewBox="0 0 1920 1080"><path d="M200 760 C 600 700, 900 860, 1300 640 S 1650 420, 1700 420" pathLength="1"/></svg>
