@@ -28,7 +28,7 @@ export const scenes = [
   { id: 'origen',       name: 'Acto I · El origen' },
   { id: 'exploracion',  name: 'Acto II · La exploración' },
   { id: 'platica',      name: 'Acto III · La plática' },
-  { id: 'problema',     name: 'Acto III · El problema' },
+  { id: 'problema',     name: 'Acto III · El reto' },
   { id: 'revelacion',   name: 'Acto III · La revelación' },
   { id: 'cierre',       name: 'Acto III · Cierre' },
   { id: 'epilogo',      name: 'Epílogo · El nuevo rumbo' },
@@ -158,9 +158,9 @@ export const config = {
     cita: 'sencillez', // clave de `quotes`
   },
 
-  /* 7 · ACTO III · MOMENTO 2 · EL PROBLEMA */
+  /* 7 · ACTO III · MOMENTO 2 · EL RETO */
   problema: {
-    label: 'Acto III · El problema',
+    label: 'Acto III · El reto',
     texto: 'La IA y la automatización cambian el trabajo. Personas y organizaciones no saben qué sigue.',
     /* Fuerzas del reto actual que flotan alrededor de las personas sin rumbo */
     retos: ['Inteligencia artificial', 'Habilidades que caducan', 'Trabajos que se transforman', 'Carreras más largas', 'Equipos por reconvertir'],
