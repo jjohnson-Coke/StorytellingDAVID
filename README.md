@@ -105,3 +105,11 @@ Edita lo que necesites y vuelve a correr `npm run deploy`. `index.html`, CSS y J
   - 2000, maestrías en línea: CONECTA (imagen ilustrativa). https://conecta.tec.mx/en/news/national/institution/satellite-vr-30-years-digital-experiences-tec
   - 2002 y 2022, Tecmilenio: CONECTA (fotos de Tecmilenio y Eric Ramírez). https://conecta.tec.mx/es/noticias/nacional/educacion/20-aniversario-asi-ha-evolucionado-tecmilenio-en-su-historia
   - 2026, TEC360: logo (todavía no hay foto pública).
+
+## Deploy alterno (Worker embebido)
+Úsalo solo si la subida de *assets* falla, por ejemplo desde una sesión de Claude en la nube, donde el proxy reemplaza el permiso temporal de la subida. `scripts/build-embedded-worker.py` mete todo `public/` dentro de un solo `worker.js` con los mismos encabezados que `_headers`. Se publica en el mismo Worker (`tec360-storytelling`) y en la misma URL:
+
+```bash
+python3 scripts/build-embedded-worker.py public /tmp/tec360-build
+cd /tmp/tec360-build && printf '{ "name": "tec360-storytelling", "main": "worker.js", "compatibility_date": "2026-12-07", "workers_dev": true }' > wrangler.jsonc && npx wrangler deploy
+```
