@@ -349,7 +349,7 @@ export const SCENES = {
           <div class="tunnel">${O.tunel.hitos.map((h, i) => `<div class="hito" data-i="${i}">
               <div class="hito-photo">${hitoPhoto(h)}${h.fuente ? `<span class="hito-src">Foto: ${esc(h.fuente)}</span>` : ''}</div>
               <div class="hito-row"><div class="hito-anio">${esc(h.anio)}</div>${h.inst ? `<span class="hito-inst">${esc(h.inst)}</span>` : ''}</div><p class="hito-txt">${esc(h.texto)}</p></div>`).join('')}</div>
-          <div class="photo-strip">${O.tunel.hitos.map((h, i) => `<figure class="tl-star" data-i="${i}" style="--i:${i}"><span class="ps-photo">${hitoPhoto(h)}</span><figcaption><b>${esc(h.anio)}</b><em>${esc(h.inst || '')}</em></figcaption></figure>`).join('')}</div>
+          <div class="photo-strip">${O.tunel.hitos.map((h, i) => `<figure class="tl-star" data-i="${i}" style="--i:${i}"><span class="ps-photo">${hitoPhoto(h)}</span><figcaption><b>${esc(h.anio)}</b><em>${esc(h.corto || h.inst || '')}</em></figcaption></figure>`).join('')}</div>
           <div class="narrator"><img data-src="${C.personajes.mascota.img}" alt="">${C.personajes.mascota.pleca ? `<span class="narrator-tag">${esc(C.personajes.mascota.pleca)}</span>` : ''}<span class="bubble">${esc(O.tunel.voz)}</span></div>
           <p class="caption caption-top">${esc(O.tunel.titulo)}</p>
         </div>

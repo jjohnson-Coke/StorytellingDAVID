@@ -120,16 +120,16 @@ export const config = {
       nota: { hora: '5:00 – 5:55 PM', texto: 'Grupos de máx. 20 cruzan el túnel hacia el Playground' },
       /* Hitos de EDUCACIÓN CONTINUA (Tec de Monterrey · Tecmilenio · TEC360).
          VERIFICAR fechas y textos con Comunicación Institucional antes del evento.
-         `inst`: institución que se muestra como etiqueta. `foto`: ruta opcional (WebP/JPG); vacío = placeholder (TEC360 usa su logo).
+         `inst`: institución (etiqueta de la tarjeta). `corto`: texto breve bajo la foto en la tira. `foto`: ruta opcional (WebP/JPG); vacío = placeholder (TEC360 usa su logo).
          `fuente`: crédito de la foto. Fotos de CONECTA (conecta.tec.mx) y Observatory (observatory.tec.mx).
          Si cambias una foto, usa un nombre de archivo nuevo (los assets se cachean 1 año). */
       hitos: [
-        { anio: '1989', inst: 'Tec de Monterrey', texto: 'Nace el SEIS: clases vía satélite para llegar más allá del aula.', foto: 'assets/img/hitos/1989-seis.jpg', fuente: 'Observatory · Archivo VideoTEC' },
-        { anio: '1996', inst: 'Tec de Monterrey', texto: 'Nace la Universidad Virtual: aprender a distancia, también trabajando.', foto: 'assets/img/hitos/1996-universidad-virtual.jpg', fuente: 'CONECTA · Tec de Monterrey' },
-        { anio: '2000', inst: 'Tec de Monterrey', texto: 'Primeras maestrías en línea para profesionistas de México y Latinoamérica.', foto: 'assets/img/hitos/2000-maestrias-en-linea.jpg', fuente: 'CONECTA · Tec de Monterrey' },
-        { anio: '2002', inst: 'Tecmilenio', texto: 'Nace Tecmilenio: educación flexible, enfocada en empleabilidad y bienestar.', foto: 'assets/img/hitos/2002-tecmilenio.jpg', fuente: 'CONECTA · Tecmilenio' },
-        { anio: '2022', inst: 'Tecmilenio', texto: '20 años y más de 140 mil egresados con competencias para la vida.', foto: 'assets/img/hitos/2022-tecmilenio-20.jpg', fuente: 'CONECTA · Tecmilenio' },
-        { anio: '2026', inst: 'TEC360', texto: 'Nace TEC360: rumbo para cada persona, en cada etapa de su vida.', foto: '' },
+        { anio: '1989', inst: 'Tec de Monterrey', corto: 'Clases vía satélite', texto: 'Nace el SEIS: clases vía satélite para llegar más allá del aula.', foto: 'assets/img/hitos/1989-seis.jpg', fuente: 'Observatory · Archivo VideoTEC' },
+        { anio: '1996', inst: 'Tec de Monterrey', corto: 'Nace la Universidad Virtual', texto: 'Nace la Universidad Virtual: aprender a distancia, también trabajando.', foto: 'assets/img/hitos/1996-universidad-virtual.jpg', fuente: 'CONECTA · Tec de Monterrey' },
+        { anio: '2000', inst: 'Tec de Monterrey', corto: 'Primeras maestrías en línea', texto: 'Primeras maestrías en línea para profesionistas de México y Latinoamérica.', foto: 'assets/img/hitos/2000-maestrias-en-linea.jpg', fuente: 'CONECTA · Tec de Monterrey' },
+        { anio: '2002', inst: 'Tecmilenio', corto: 'Nace Tecmilenio', texto: 'Nace Tecmilenio: educación flexible, enfocada en empleabilidad y bienestar.', foto: 'assets/img/hitos/2002-tecmilenio.jpg', fuente: 'CONECTA · Tecmilenio' },
+        { anio: '2022', inst: 'Tecmilenio', corto: 'Tecmilenio cumple 20 años', texto: '20 años y más de 140 mil egresados con competencias para la vida.', foto: 'assets/img/hitos/2022-tecmilenio-20.jpg', fuente: 'CONECTA · Tecmilenio' },
+        { anio: '2026', inst: 'TEC360', corto: 'Nace TEC360', texto: 'Nace TEC360: rumbo para cada persona, en cada etapa de su vida.', foto: '' },
       ],
 
     },
