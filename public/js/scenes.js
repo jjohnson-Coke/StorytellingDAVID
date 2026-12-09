@@ -732,6 +732,33 @@ export const SCENES = {
     },
   },
 
+  /* 12 · AGENDA (pestañas: invitado / interna) --------------------------- */
+  agenda: {
+    steps: 0,
+    build(el) {
+      const A = C.agenda;
+      el.innerHTML = `<div class="agenda">
+        <div class="ag-left">
+          <span class="ag-k">${esc(A.label)}</span>
+          <h2 class="ag-t">${esc(A.titulo[0])}<br><span>${esc(A.titulo[1])}</span></h2>
+          <span class="ag-bar"></span>
+          <p class="ag-p">${esc(A.texto)}</p>
+        </div>
+        <div class="ag-right">
+          <div class="ag-tabs" role="tablist">${A.tabs.map((t, i) => `<button type="button" role="tab" class="ag-tab${i ? '' : ' on'}" data-i="${i}" aria-selected="${!i}">${esc(t.nombre)}</button>`).join('')}</div>
+          <div class="ag-lists">${A.tabs.map((t, i) => `<ol class="ag-list${i ? '' : ' on'}" data-i="${i}">${t.items.map((it, j) => `<li style="--j:${j}"><span class="ag-h">${esc(it.hora)}</span><div><b>${esc(it.titulo)}</b><p>${esc(it.texto)}</p></div></li>`).join('')}</ol>`).join('')}</div>
+        </div>
+      </div>`;
+      el.querySelectorAll('.ag-tab').forEach((b) => b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const i = b.dataset.i;
+        el.querySelectorAll('.ag-tab').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+        el.querySelectorAll('.ag-list').forEach((l) => l.classList.toggle('on', l.dataset.i === i));
+      }));
+    },
+    render(ctx) { ctx.stars.setBrightness(0.45); },
+  },
+
   /* 11 · FRASE FINAL ------------------------------------------------------- */
   final: {
     steps: 2,

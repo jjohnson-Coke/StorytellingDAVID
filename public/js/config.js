@@ -34,6 +34,7 @@ export const scenes = [
   { id: 'cierre',       name: 'Acto III · Cierre' },
   { id: 'epilogo',      name: 'Epílogo · El nuevo rumbo' },
   { id: 'final',        name: 'Frase final' },
+  { id: 'agenda',       name: 'Agenda' },
 ];
 
 export const config = {
@@ -221,6 +222,28 @@ export const config = {
   final: {
     linea1: 'Hace más de 80 años, Don Eugenio le dio rumbo a la educación en México.',
     linea2: 'Hoy, TEC360 le da rumbo a cada persona, toda su vida.',
+  },
+
+  /* 12 · AGENDA (después de la frase final). Un clic en las pestañas cambia de agenda. */
+  agenda: {
+    label: 'Agenda',
+    titulo: ['Una noche', 'que emociona'],
+    texto: 'Entrar, explorar, emocionarse y conectar.',
+    tabs: [
+      { nombre: 'Agenda del invitado', items: [
+        { hora: '5:00 p.m.', titulo: 'El Punto de Partida', texto: 'Check-in y túnel del tiempo' },
+        { hora: '5:15 p.m.', titulo: 'El Mundo 360', texto: 'Playground de experiencias y coctel de bienvenida' },
+        { hora: '6:00 p.m.', titulo: 'La Revelación', texto: 'Origen, el reto y TEC360' },
+        { hora: '7:00 p.m.', titulo: 'El Nuevo Comienzo', texto: 'Networking y regreso al Playground' },
+      ] },
+      { nombre: 'Agenda interna', items: [
+        { hora: '5:00 p.m.', titulo: 'Apertura de puertas', texto: 'Registro · Túnel' },
+        { hora: '5:15 p.m.', titulo: 'Playground 360', texto: 'Experiencia · Coctel de bienvenida' },
+        { hora: '6:00 p.m.', titulo: 'Ceremonia', texto: 'Bienvenida, introducción y lanzamiento' },
+        { hora: '6:55 p.m.', titulo: 'Espectáculo', texto: 'Musical en vivo estilo Broadway y luces' },
+        { hora: '7:00 p.m.', titulo: 'Cierre', texto: 'Invitación al coctel de networking y regreso al Playground de experiencias' },
+      ] },
+    ],
   },
 
   /* Ritmo general (ms) */

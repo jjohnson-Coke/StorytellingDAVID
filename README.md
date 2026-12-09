@@ -1,6 +1,6 @@
 # TEC360 · El rumbo — pitch narrativo
 
-Presentación tipo keynote (13 escenas) para presentar el concepto de storytelling del lanzamiento de TEC360.
+Presentación tipo keynote (14 escenas) para presentar el concepto de storytelling del lanzamiento de TEC360.
 Es un sitio estático en HTML, CSS y JS vanilla con ES modules. No tiene frameworks ni paso de build y se publica en **Cloudflare Workers (Static Assets)**.
 
 > **Confidencial hasta el lanzamiento.** Protege el sitio con Cloudflare Access (ver abajo) antes de compartir la URL.
