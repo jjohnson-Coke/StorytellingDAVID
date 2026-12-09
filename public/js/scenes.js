@@ -33,7 +33,7 @@ function card(spec, kind = '') {
   return `<article class="card ${kind}">
     ${kind.includes('legend') ? '<div class="card-particles">' + '<i></i>'.repeat(14) + '</div>' : ''}
     <header class="card-head"><span class="card-label">${esc(spec.label)}</span>${spec.badge ? `<span class="card-badge">${esc(spec.badge)}</span>` : ''}</header>
-    <div class="card-art">${spec.img ? `<img data-src="${spec.img}" alt="${esc(spec.nombre)}" draggable="false">` : avatarSVG()}</div>
+    <div class="card-art">${spec.img ? `<img data-src="${spec.img}" alt="${esc(spec.nombre)}" draggable="false">` : avatarSVG()}${spec.pleca ? `<span class="card-pleca">${esc(spec.pleca)}</span>` : ''}</div>
     <h3 class="card-name">${esc(spec.nombre)}</h3>
     ${spec.rol ? `<p class="card-role">${esc(spec.rol)}</p>` : ''}
     <ul class="stats">${stats.map(statRow).join('')}</ul>
@@ -102,6 +102,9 @@ function islandSVG(icon) {
 
 function personSVG() {
   return `<svg viewBox="0 0 80 160" class="person" aria-hidden="true"><circle cx="40" cy="26" r="18"/><path d="M12 160 L16 84 C 18 58, 28 50, 40 50 C 52 50, 62 58, 64 84 L 68 160 Z"/></svg>`;
+}
+function questionSVG() {
+  return `<svg viewBox="0 0 40 40" class="qmark" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="rgba(18,34,46,.85)" stroke="#6CB4E4" stroke-width="1.5"/><text x="20" y="27.5" text-anchor="middle" font-size="22" font-weight="700" fill="#A8D8F5">?</text></svg>`;
 }
 function compassSVG() {
   return `<svg viewBox="0 0 40 40" class="compass" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#6CB4E4" stroke-width="1.5" opacity=".7"/><g class="needle"><path d="M20 5 L24 20 L20 35 L16 20Z" fill="#A8D8F5" opacity=".9"/><path d="M20 5 L24 20 L16 20Z" fill="#fff"/></g></svg>`;
@@ -328,6 +331,7 @@ export const SCENES = {
           <div class="guest-card">${card({ label: t.label, nombre: t.nombre, stats: t.stats }, 'card--guest')}</div>
           <p class="caption">${esc(O.checkin.titulo)}</p>
         </div>
+        ${[O.checkin.nota, O.concierge.nota, O.tunel.nota].map((nt, i) => nt ? `<div class="note note-panel" data-p="${i}"><span class="note-time">${esc(nt.hora)}</span><span>${esc(nt.texto)}</span></div>` : '').join('')}
         <div class="panel panel-concierge">
           <div class="welcome">
             <div class="welcome-mascot welcome-staff"><img data-src="${O.concierge.staff.img}" alt=""><span class="staff-tag">${esc(O.concierge.staff.etiqueta)}</span></div>
@@ -341,7 +345,7 @@ export const SCENES = {
               <div class="hito-photo">${h.foto ? `<img data-src="${h.foto}" alt="">` : photoPlaceholder(h.anio)}</div>
               <div class="hito-row"><div class="hito-anio">${esc(h.anio)}</div>${h.inst ? `<span class="hito-inst">${esc(h.inst)}</span>` : ''}</div><p class="hito-txt">${esc(h.texto)}</p></div>`).join('')}</div>
           <div class="timeline"><span class="tl-line"></span>${O.tunel.hitos.map((h, i) => `<span class="tl-star" data-i="${i}" style="--x:${(i / (O.tunel.hitos.length - 1)) * 100}%"><i></i><b>${esc(h.anio)}</b><em>${esc(h.inst || '')}</em></span>`).join('')}</div>
-          <div class="narrator"><img data-src="${C.personajes.mascota.img}" alt=""><span class="bubble">${esc(O.tunel.voz)}</span></div>
+          <div class="narrator"><img data-src="${C.personajes.mascota.img}" alt="">${C.personajes.mascota.pleca ? `<span class="narrator-tag">${esc(C.personajes.mascota.pleca)}</span>` : ''}<span class="bubble">${esc(O.tunel.voz)}</span></div>
           <p class="caption caption-top">${esc(O.tunel.titulo)}</p>
         </div>
         ${emotion(O.emocion)}`;
@@ -428,7 +432,7 @@ export const SCENES = {
       const E = C.exploracion;
       const POS = [[720, 330], [1020, 290], [1320, 330], [1620, 290], [870, 630], [1170, 660], [1470, 630]];
       el.innerHTML = `${label(E.label)}
-        <div class="explorer"><img data-src="${C.personajes.heroina.img}" alt=""><span class="bubble bubble-big">${esc(E.pregunta)}</span></div>
+        <div class="explorer"><img data-src="${C.personajes.heroina.img}" alt=""><span class="bubble bubble-big">${esc(E.pregunta)}</span>${E.anfitriona ? `<div class="host-tag"><span class="host-k">${esc(E.anfitriona.k)}</span><span class="host-t">${esc(E.anfitriona.t)}</span></div>` : ''}</div>
         <div class="playground b" data-build="1"><span class="pg-k">${esc(E.playground.etiqueta)}</span><span class="pg-t">${esc(E.playground.titulo)}</span></div>
         <div class="islands">${E.islas.map((is, i) => `<div class="island b" data-build="1" style="--x:${POS[i % POS.length][0]}px;--y:${POS[i % POS.length][1]}px;--d:${200 + i * 130}ms;--bob:${4.5 + i * 0.6}s">
             <div class="island-float">${islandSVG(is.icon)}
@@ -440,6 +444,38 @@ export const SCENES = {
     render(ctx, n) {
       ctx.stars.setBrightness(0.85);
       ctx.el.dataset.phase = n;
+    },
+  },
+
+  /* 5b · 6:00 PM · ARRANCA LA CEREMONIA --------------------------------- */
+  ceremonia: {
+    steps: 2,
+    build(el) {
+      const K = C.ceremonia;
+      // butacas del Ágora en filas curvas
+      const seats = [];
+      [13, 15, 17, 19].forEach((k, row) => {
+        const w = 820 + row * 170;
+        for (let j = 0; j < k; j++) {
+          const x = 960 - w / 2 + (w * j) / (k - 1);
+          const y = 560 + row * 68 - Math.pow((x - 960) / 960, 2) * 120;
+          seats.push(`<span class="seat" style="--x:${x.toFixed(0)}px;--y:${y.toFixed(0)}px;--d:${(row * 0.15 + Math.abs(j - (k - 1) / 2) * 0.04).toFixed(2)}s"></span>`);
+        }
+      });
+      el.innerHTML = `${label(K.label)}
+        <div class="clock-wrap">
+          <svg class="clock-ring" viewBox="0 0 400 400"><circle cx="200" cy="200" r="186" class="cr-bg"/><circle cx="200" cy="200" r="186" pathLength="1" class="cr-fg"/></svg>
+          <div class="clock-time"><b>${esc(K.hora)}</b><span>${esc(K.ampm)}</span></div>
+        </div>
+        <div class="seats">${seats.join('')}</div>
+        <p class="cer-l1 b" data-build="1">${esc(K.linea1)}</p>
+        <p class="cer-l2 b" data-build="2">${esc(K.linea2)}</p>
+        <div class="note b" data-build="0"><span class="note-time">${esc(K.nota.hora)}</span><span>${esc(K.nota.texto)}</span></div>`;
+    },
+    render(ctx, n) {
+      ctx.stars.setBrightness(n >= 2 ? 0.35 : 0.7);
+      ctx.el.dataset.phase = n;
+      if (n === 2) ctx.stars.pulse(0.3);
     },
   },
 
@@ -492,7 +528,7 @@ export const SCENES = {
       const P = C.problema;
       const people = [[260, 520, 1.1], [520, 360, 0.7], [760, 560, 1.25], [1010, 330, 0.8], [1240, 540, 1.05], [1500, 380, 0.75], [1700, 560, 1.15], [400, 700, 0.6], [1380, 720, 0.6]];
       el.innerHTML = `${label(P.label)}
-        <div class="lost-people">${people.map(([x, y, s], i) => `<div class="lost" style="--x:${x}px;--y:${y}px;--s:${s};--i:${i}">${compassSVG()}${personSVG()}</div>`).join('')}</div>
+        <div class="lost-people">${people.map(([x, y, s], i) => `<div class="lost" style="--x:${x}px;--y:${y}px;--s:${s};--i:${i}">${questionSVG()}${personSVG()}</div>`).join('')}</div>
         <div class="retos">${(P.retos || []).map((r, i) => `<span class="reto" style="--x:${[330, 960, 1590, 640, 1280][i % 5]}px;--y:${[150, 150, 150, 235, 235][i % 5]}px;--i:${i}">${esc(r)}</span>`).join('')}</div>
         <p class="problem-text b" data-build="1">${esc(P.texto)}</p>
         <div class="journey">
@@ -682,7 +718,8 @@ export const SCENES = {
         <div class="nw-people">${people.map((p, i) => `<div class="nw-person" style="--x:${p.x}px;--y:${p.y}px;--d:${0.2 + i * 0.07}s;--h:${(i * 47) % 360}">${personSVG()}</div>`).join('')}</div>
         <div class="nw-bubbles">${talkers.map((p, i) => `<span class="nw-bubble" style="--x:${p.x}px;--y:${p.y - 70}px;--d:${1.4 + i * 0.9}s"><i></i><i></i><i></i></span>`).join('')}
           ${people.filter((_, i) => i % 4 === 1).map((p, i) => `<span class="nw-plus" style="--x:${p.x}px;--y:${p.y - 60}px;--d:${2.2 + i * 1.3}s">+1 conexión</span>`).join('')}</div>
-        <p class="remate remate-epi b" data-build="1">${esc(C.epilogo.texto)}</p>`;
+        <p class="remate remate-epi b" data-build="1">${esc(C.epilogo.texto)}</p>
+        ${C.epilogo.nota ? `<div class="note b" data-build="0"><span class="note-time">${esc(C.epilogo.nota.hora)}</span><span>${esc(C.epilogo.nota.texto)}</span></div>` : ''}`;
     },
     render(ctx, n, { instant }) {
       ctx.stars.setBrightness(1);

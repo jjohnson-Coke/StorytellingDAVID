@@ -616,3 +616,49 @@ svg .b { transform: none; filter: none; }
 @keyframes retoIn { from { opacity: 0; transform: translate(-50%, -30%) scale(.9); filter: blur(6px); } to { opacity: .9; transform: translate(-50%, -50%); filter: none; } }
 @keyframes retoDrift { 0% { opacity: .9; transform: translate(-50%, -50%) rotate(-1deg); } 50% { opacity: .55; } 100% { opacity: .9; transform: translate(calc(-50% + 30px), calc(-50% - 14px)) rotate(1.5deg); } }
 .s-problema[data-phase="2"] .retos { opacity: .15; }
+
+/* ==========================================================================
+   v3 · plecas de horario, mascota oficial, anfitriona y ceremonia 6:00
+   ========================================================================== */
+.card-pleca { position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%); white-space: nowrap; font-size: 14px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--bg-0); background: var(--grad-accent); padding: 6px 14px; border-radius: 99px; box-shadow: var(--glow-sm); z-index: 1; }
+.card--hero .card-pleca { font-size: 16px; padding: 7px 18px; }
+.narrator-tag { position: absolute; left: -24px; top: calc(100% + 6px); white-space: nowrap; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-2); padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(108,180,228,.45); background: rgba(18,34,46,.85); }
+
+/* plecas de horario por panel (Acto I) */
+.note-panel { opacity: 0; transform: translateY(10px); transition: opacity .8s var(--ease) 0s, transform .8s var(--ease) 0s; }
+.s-origen[data-panel="0"] .note-panel[data-p="0"],
+.s-origen[data-panel="1"] .note-panel[data-p="1"],
+.s-origen[data-panel="2"] .note-panel[data-p="2"] { opacity: 1; transform: none; transition-delay: 1s; }
+
+/* la protagonista recibe en el Playground */
+.host-tag { position: absolute; left: 50%; top: calc(100% + 14px); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; white-space: nowrap; opacity: 0; transition: opacity 1s var(--ease) 1.4s; }
+.s-exploracion.is-active .host-tag { opacity: 1; }
+.host-k { font-size: 20px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--bg-0); background: var(--grad-accent); padding: 8px 20px; border-radius: 99px; box-shadow: var(--glow-sm); }
+.host-t { font-size: 26px; color: var(--muted); }
+.s-exploracion[data-phase="1"] .host-tag, .s-exploracion[data-phase="2"] .host-tag { opacity: .9; }
+
+/* preguntas en lugar de brújulas */
+.qmark { position: absolute; left: 50%; top: -62%; width: 58%; transform: translateX(-50%); animation: qBob calc(2.6s + var(--i) * .3s) ease-in-out infinite alternate; }
+@keyframes qBob { from { transform: translateX(-50%) translateY(0) scale(1); } to { transform: translateX(-50%) translateY(-8px) scale(1.06); } }
+
+/* 6:00 PM · arranca la ceremonia */
+.clock-wrap { position: absolute; left: 960px; top: 400px; width: 400px; height: 400px; transform: translate(-50%, -50%) scale(.9); opacity: 0; transition: opacity 1.2s var(--ease), transform 1.6s var(--ease), top 1.4s var(--ease); }
+.s-ceremonia.is-active .clock-wrap { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.s-ceremonia[data-phase="1"] .clock-wrap, .s-ceremonia[data-phase="2"] .clock-wrap { top: 290px; transform: translate(-50%, -50%) scale(.62); }
+.clock-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.cr-bg { fill: none; stroke: rgba(108,180,228,.18); stroke-width: 6; }
+.cr-fg { fill: none; stroke: var(--accent-2); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 12px rgba(108,180,228,.8)); }
+.s-ceremonia.is-active .cr-fg { stroke-dashoffset: 0; transition: stroke-dashoffset 2.4s var(--ease) .3s; }
+.clock-time { position: absolute; inset: 0; display: flex; align-items: baseline; justify-content: center; padding-top: 128px; gap: 12px; }
+.clock-time b { font-size: 150px; font-weight: 800; line-height: 1; letter-spacing: -.02em; text-shadow: 0 0 40px rgba(108,180,228,.55); }
+.clock-time span { font-size: 44px; font-weight: 700; color: var(--accent-2); }
+.seats { position: absolute; inset: 0; opacity: 0; transition: opacity 1s var(--ease); }
+.s-ceremonia[data-phase="1"] .seats, .s-ceremonia[data-phase="2"] .seats { opacity: 1; }
+.seat { position: absolute; left: var(--x); top: calc(var(--y) + 60px); width: 30px; height: 22px; margin: -11px 0 0 -15px; border-radius: 8px 8px 4px 4px; border: 1.5px solid rgba(108,180,228,.35); background: rgba(18,34,46,.6); transition: background .6s var(--ease), box-shadow .6s var(--ease), border-color .6s; }
+.seat::before { content: ''; position: absolute; left: 50%; top: -18px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--accent-2); opacity: 0; transform: translateY(6px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.s-ceremonia[data-phase="1"] .seat, .s-ceremonia[data-phase="2"] .seat { background: rgba(108,180,228,.35); border-color: rgba(168,216,245,.7); transition-delay: var(--d); }
+.s-ceremonia[data-phase="1"] .seat::before, .s-ceremonia[data-phase="2"] .seat::before { opacity: 1; transform: none; transition-delay: var(--d); }
+.s-ceremonia[data-phase="2"] .seat { box-shadow: 0 0 14px rgba(108,180,228,.6); }
+.cer-l1, .cer-l2 { position: absolute; left: 160px; right: 160px; text-align: center; text-wrap: balance; text-shadow: 0 4px 40px rgba(11,20,27,.95); }
+.cer-l1 { top: 450px; font-size: 54px; font-weight: 600; color: var(--muted); }
+.cer-l2 { bottom: 110px; font-size: 76px; font-weight: 700; }

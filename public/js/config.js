@@ -27,6 +27,7 @@ export const scenes = [
   { id: 'tres-actos',   name: 'La experiencia en 3 actos' },
   { id: 'origen',       name: 'Acto I · El origen' },
   { id: 'exploracion',  name: 'Acto II · La exploración' },
+  { id: 'ceremonia',    name: '6:00 PM · Arranca la ceremonia' },
   { id: 'platica',      name: 'Acto III · La plática' },
   { id: 'problema',     name: 'Acto III · El reto' },
   { id: 'revelacion',   name: 'Acto III · La revelación' },
@@ -42,15 +43,16 @@ export const config = {
   granIdea: {
     label: 'La gran idea',
     linea1: 'El trabajo y la vida cambian más rápido de lo que aprendemos.',
-    linea2: 'Hoy, millones han perdido el rumbo.',
+    linea2: 'Hoy, millones se preguntan: ¿y ahora qué sigue?',
   },
 
   /* 2 · LOS PERSONAJES (tarjetas de jugador) */
   personajes: {
     label: 'Los personajes',
-    remate: 'Esta es nuestra heroína. Le falta algo.',
+    remate: 'Esta es nuestra heroína. Su pregunta: ¿y ahora qué sigue?',
     mascota: {
       label: 'El compañero · Apoyo',
+      pleca: 'Mascota oficial de TEC360',
       nombre: 'La mascota',
       rol: 'Acompaña a la heroína y le da herramientas.',
       img: 'assets/img/mascota-v2.svg',
@@ -63,13 +65,14 @@ export const config = {
     heroina: {
       label: 'Heroína · P1',
       badge: 'P1',
+      pleca: 'Directiva',
       nombre: 'La protagonista',
-      rol: 'Curiosa y valiente. Busca qué sigue.',
+      rol: 'Directiva, curiosa y valiente. Quiere saber qué sigue.',
       img: 'assets/img/protagonista.svg',
       stats: [
         { k: 'Curiosidad', v: 90 },
         { k: 'Valentía', v: 70 },
-        { k: 'Rumbo', v: 35, conflicto: true },
+        { k: 'Siguiente paso', v: 35, conflicto: true },
       ],
     },
     eugenio: {
@@ -100,18 +103,21 @@ export const config = {
     pasos: ['Check-in', 'Concierge', 'Túnel'],
     checkin: {
       titulo: 'Tu QR se convierte en tu tarjeta de jugador.',
+      nota: { hora: '5:00 PM', texto: 'Check-in · Apertura de puertas' },
       tarjeta: { label: 'Viajero · #0427', nombre: 'Invitado', stats: [
-        { k: 'Curiosidad', v: 64 }, { k: 'Rumbo', v: 30, conflicto: true },
+        { k: 'Curiosidad', v: 64 }, { k: 'Siguiente paso', v: 30, conflicto: true },
       ] },
     },
     concierge: {
       titulo: 'Grupos de máximo 20 viajeros reciben la bienvenida.',
       grupo: 20,
+      nota: { hora: '5:00 – 5:55 PM', texto: 'Grupos de máx. 20 cruzan el túnel hacia el Playground' },
       staff: { img: 'assets/img/concierge.svg', etiqueta: 'Concierge · Equipo TEC360' },
     },
     tunel: {
       titulo: 'Los momentos que han marcado nuestro rumbo.',
       voz: 'La mascota narra el viaje…',
+      nota: { hora: '5:00 – 5:55 PM', texto: 'Grupos de máx. 20 cruzan el túnel hacia el Playground' },
       /* Hitos de EDUCACIÓN CONTINUA (Tec de Monterrey · Tecmilenio · TEC360).
          VERIFICAR fechas y textos con Comunicación Institucional antes del evento.
          `inst`: institución que se muestra como etiqueta. `foto`: ruta opcional (WebP/JPG); vacío = placeholder. */
@@ -132,6 +138,7 @@ export const config = {
     label: 'Acto II · La exploración',
     emocion: 'Curiosidad',
     pregunta: '¿Y ahora qué sigue?',
+    anfitriona: { k: 'Te recibe la protagonista · Directiva', t: 'Ella te da las instrucciones del Playground.' },
     remate: 'El invitado descubre… sin saber todavía qué está armando.',
     nota: { hora: '5:45 PM', texto: 'Se abren las puertas del Ágora · videos TEC360' },
     /* Playground 360 · islas de experiencia.
@@ -148,6 +155,16 @@ export const config = {
     ],
   },
 
+  /* 5b · 6:00 PM · ARRANCA LA CEREMONIA (todos sentados) */
+  ceremonia: {
+    label: 'Ágora · 6:00 PM',
+    hora: '6:00',
+    ampm: 'PM',
+    linea1: 'Todos sentados en el Ágora.',
+    linea2: 'Arranca la ceremonia de revelación.',
+    nota: { hora: '6:00 PM', texto: 'Inicio puntual · Acto III' },
+  },
+
   /* 6 · ACTO III · MOMENTO 1 · LA PLÁTICA (narración general, no cita) */
   platica: {
     label: 'Acto III · La plática',
@@ -161,8 +178,8 @@ export const config = {
   /* 7 · ACTO III · MOMENTO 2 · EL RETO */
   problema: {
     label: 'Acto III · El reto',
-    texto: 'La IA y la automatización cambian el trabajo. Personas y organizaciones no saben qué sigue.',
-    /* Fuerzas del reto actual que flotan alrededor de las personas sin rumbo */
+    texto: 'La IA transforma el trabajo. Personas y organizaciones se preguntan: ¿y ahora qué sigue?',
+    /* Fuerzas del reto actual que flotan alrededor de las personas que se preguntan qué sigue */
     retos: ['Inteligencia artificial', 'Habilidades que caducan', 'Trabajos que se transforman', 'Carreras más largas', 'Equipos por reconvertir'],
     viaje: 'Ella y su compañero emprenden el viaje para activar TEC360.',
   },
@@ -175,7 +192,7 @@ export const config = {
     gigante: ['Todo lo que viviste hoy…', 'es TEC360.'],
     invitados: 48, // mini tarjetas de fondo
     rumbo: {
-      titulo: 'Rumbo: 100.',
+      titulo: 'Siguiente paso: 100.',
       texto: 'Ella y su organización ya tienen dónde aprender, en cada etapa de su vida.',
       chips: ['Personal', 'Profesional', 'Toda la vida'],
     },
@@ -194,6 +211,7 @@ export const config = {
   epilogo: {
     label: 'Epílogo · El nuevo rumbo',
     momento: 'Networking',
+    nota: { hora: '7:00 PM', texto: 'Arranca el networking en el Playground' },
     texto: 'Ahora forman parte de la comunidad TEC360.',
   },
 
