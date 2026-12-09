@@ -99,3 +99,9 @@ Edita lo que necesites y vuelve a correr `npm run deploy`. `index.html`, CSS y J
 ## Créditos
 - Tipografía Outfit, © The Outfit Project Authors, SIL Open Font License (`public/assets/fonts/OFL.txt`).
 - Las ilustraciones son placeholders vectoriales. La de Don Eugenio es una silueta respetuosa sin rasgos, mientras llega la ilustración oficial.
+- Fotos de los hitos del túnel (`public/assets/img/hitos/`), tomadas de publicaciones oficiales del Tec. Antes del evento, confirma su uso con Comunicación Institucional:
+  - 1989, SEIS: Observatory, Institute for the Future of Education (Archivo VideoTEC). https://observatory.tec.mx/edu-news/innovative-teaching-35-years-of-digital-education-at-tec-de-monterrey/
+  - 1996, Universidad Virtual: CONECTA. https://conecta.tec.mx/es/noticias/nacional/institucion/20-avances-educativos-y-tecnologicos-en-80-anos-del-tec-de-monterrey
+  - 2000, maestrías en línea: CONECTA (imagen ilustrativa). https://conecta.tec.mx/en/news/national/institution/satellite-vr-30-years-digital-experiences-tec
+  - 2002 y 2022, Tecmilenio: CONECTA (fotos de Tecmilenio y Eric Ramírez). https://conecta.tec.mx/es/noticias/nacional/educacion/20-aniversario-asi-ha-evolucionado-tecmilenio-en-su-historia
+  - 2026, TEC360: logo (todavía no hay foto pública).

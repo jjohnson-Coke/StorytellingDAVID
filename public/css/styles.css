@@ -334,13 +334,6 @@ svg .b { transform: none; filter: none; }
 .hito-photo svg, .hito-photo img { width: 100%; height: 100%; object-fit: cover; }
 .hito-anio { margin-top: 16px; font-size: 60px; font-weight: 700; line-height: 1; background: var(--grad-accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hito-txt { margin-top: 8px; font-size: 24px; line-height: 1.3; color: var(--white); }
-.timeline { position: absolute; left: 260px; right: 260px; top: 840px; height: 60px; }
-.tl-line { position: absolute; left: 0; right: 0; top: 14px; height: 1px; background: linear-gradient(90deg, transparent, rgba(108,180,228,.5) 8%, rgba(108,180,228,.5) 92%, transparent); }
-.tl-star { position: absolute; left: var(--x); top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.tl-star i { width: 28px; height: 28px; background: var(--muted-2); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); opacity: .4; transition: .8s var(--ease); }
-.tl-star b { font-size: 22px; font-weight: 600; color: var(--muted-2); transition: .8s var(--ease); }
-.tl-star.lit i { background: var(--white); opacity: 1; transform: scale(1.25); filter: drop-shadow(0 0 10px var(--accent)) drop-shadow(0 0 20px var(--accent)); }
-.tl-star.lit b { color: var(--accent-2); }
 /* narrador arriba a la izquierda: fuera del camino de los hitos y de la línea del tiempo */
 .narrator { position: absolute; left: 48px; top: 96px; width: 104px; opacity: 0; transform: translateY(-14px); transition: 1s var(--ease) .6s; z-index: 0; }
 .narrator .bubble { left: 118px; top: 52px; font-size: 22px; padding: 12px 20px; border-radius: 6px 22px 22px 22px; }
@@ -553,8 +546,6 @@ svg .b { transform: none; filter: none; }
 .hito-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
 .hito-row .hito-anio { margin-top: 0; }
 .hito-inst { font-size: 15px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--bg-0); background: var(--grad-accent); padding: 6px 12px; border-radius: 99px; white-space: nowrap; }
-.tl-star em { font-style: normal; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-2); margin-top: -6px; white-space: nowrap; }
-.tl-star.lit em { color: var(--muted); }
 
 /* Exploración: Playground 360 */
 .playground { position: absolute; top: 112px; left: 1170px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; }
@@ -642,14 +633,15 @@ svg .b { transform: none; filter: none; }
 @keyframes qBob { from { transform: translateX(-50%) translateY(0) scale(1); } to { transform: translateX(-50%) translateY(-8px) scale(1.06); } }
 
 /* 6:00 PM · arranca la ceremonia */
-.clock-wrap { position: absolute; left: 960px; top: 400px; width: 400px; height: 400px; transform: translate(-50%, -50%) scale(.9); opacity: 0; transition: opacity 1.2s var(--ease), transform 1.6s var(--ease), top 1.4s var(--ease); }
+.clock-wrap { position: absolute; left: 960px; top: 400px; width: 560px; height: 560px; transform: translate(-50%, -50%) scale(.9); opacity: 0; transition: opacity 1.2s var(--ease), transform 1.6s var(--ease), top 1.4s var(--ease); }
 .s-ceremonia.is-active .clock-wrap { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-.s-ceremonia[data-phase="1"] .clock-wrap, .s-ceremonia[data-phase="2"] .clock-wrap { top: 290px; transform: translate(-50%, -50%) scale(.62); }
-.clock-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.s-ceremonia[data-phase="1"] .clock-wrap, .s-ceremonia[data-phase="2"] .clock-wrap { top: 290px; transform: translate(-50%, -50%) scale(.5); }
+.clock-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
 .cr-bg { fill: none; stroke: rgba(108,180,228,.18); stroke-width: 6; }
 .cr-fg { fill: none; stroke: var(--accent-2); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 12px rgba(108,180,228,.8)); }
 .s-ceremonia.is-active .cr-fg { stroke-dashoffset: 0; transition: stroke-dashoffset 2.4s var(--ease) .3s; }
-.clock-time { position: absolute; inset: 0; display: flex; align-items: baseline; justify-content: center; padding-top: 128px; gap: 12px; }
+.clock-time { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.clock-time span { align-self: center; margin-top: 70px; }
 .clock-time b { font-size: 150px; font-weight: 800; line-height: 1; letter-spacing: -.02em; text-shadow: 0 0 40px rgba(108,180,228,.55); }
 .clock-time span { font-size: 44px; font-weight: 700; color: var(--accent-2); }
 .seats { position: absolute; inset: 0; opacity: 0; transition: opacity 1s var(--ease); }
@@ -662,3 +654,24 @@ svg .b { transform: none; filter: none; }
 .cer-l1, .cer-l2 { position: absolute; left: 160px; right: 160px; text-align: center; text-wrap: balance; text-shadow: 0 4px 40px rgba(11,20,27,.95); }
 .cer-l1 { top: 450px; font-size: 54px; font-weight: 600; color: var(--muted); }
 .cer-l2 { bottom: 110px; font-size: 76px; font-weight: 700; }
+
+/* Acto I · túnel: tira de fotos de los hitos (reemplaza la línea del tiempo) */
+.photo-strip { position: absolute; left: 150px; right: 150px; top: 750px; display: flex; justify-content: space-between; gap: 22px; }
+.photo-strip .tl-star { position: relative; left: auto; top: auto; transform: translateY(16px); flex: 1 1 0; margin: 0; display: flex; flex-direction: column; align-items: stretch; gap: 10px; opacity: .22; filter: grayscale(1) brightness(.7); transition: opacity .9s var(--ease), filter .9s var(--ease), transform .9s var(--ease); }
+.photo-strip .tl-star.lit { opacity: 1; filter: none; transform: none; }
+.ps-photo { display: block; height: 150px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(108,180,228,.45); background: #12222E; }
+.photo-strip .tl-star.lit .ps-photo { box-shadow: 0 0 22px rgba(108,180,228,.45); }
+.ps-photo img, .ps-photo svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-strip figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.photo-strip figcaption b { font-size: 26px; font-weight: 700; color: var(--accent-2); }
+.photo-strip figcaption em { font-style: normal; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.hito-photo { position: relative; }
+.hito-src { position: absolute; right: 8px; bottom: 8px; font-size: 12px; letter-spacing: .04em; color: rgba(255,255,255,.85); background: rgba(11,20,27,.7); padding: 3px 8px; border-radius: 6px; }
+.brand-photo { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 45%, rgba(108,180,228,.35), transparent 70%), #0F1E28; }
+.hito .brand-photo .logo-word { font-size: 96px; text-shadow: 0 0 40px rgba(108,180,228,.5); }
+.ps-photo .brand-photo .logo-word { font-size: 52px; }
+.photo-strip { transition: top 1.4s var(--ease); }
+.ps-photo { transition: height 1.4s var(--ease); }
+.panel-tunel.settled .photo-strip { top: 360px; }
+.panel-tunel.settled .ps-photo { height: 260px; }
+.panel-tunel.settled .photo-strip figcaption b { font-size: 34px; }

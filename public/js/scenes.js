@@ -110,6 +110,11 @@ function compassSVG() {
   return `<svg viewBox="0 0 40 40" class="compass" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#6CB4E4" stroke-width="1.5" opacity=".7"/><g class="needle"><path d="M20 5 L24 20 L20 35 L16 20Z" fill="#A8D8F5" opacity=".9"/><path d="M20 5 L24 20 L16 20Z" fill="#fff"/></g></svg>`;
 }
 
+function hitoPhoto(h) {
+  if (h.foto) return `<img data-src="${h.foto}" alt="${esc(h.texto)}" draggable="false">`;
+  if (h.inst === C.brand.name) return `<div class="brand-photo"><div class="logo-word"><span class="w-tec">TEC</span><span class="w-360">360</span></div></div>`;
+  return photoPlaceholder(h.anio);
+}
 function photoPlaceholder(anio) {
   return `<svg viewBox="0 0 320 200" class="photo-ph" aria-hidden="true"><defs><linearGradient id="ph${anio}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A3A52"/><stop offset="1" stop-color="#0F1E28"/></linearGradient></defs>
   <rect width="320" height="200" fill="url(#ph${anio})"/><path d="M0 160 L90 96 L150 140 L210 80 L320 156 V200 H0Z" fill="#6CB4E4" opacity=".22"/>
@@ -342,9 +347,9 @@ export const SCENES = {
         </div>
         <div class="panel panel-tunel">
           <div class="tunnel">${O.tunel.hitos.map((h, i) => `<div class="hito" data-i="${i}">
-              <div class="hito-photo">${h.foto ? `<img data-src="${h.foto}" alt="">` : photoPlaceholder(h.anio)}</div>
+              <div class="hito-photo">${hitoPhoto(h)}${h.fuente ? `<span class="hito-src">Foto: ${esc(h.fuente)}</span>` : ''}</div>
               <div class="hito-row"><div class="hito-anio">${esc(h.anio)}</div>${h.inst ? `<span class="hito-inst">${esc(h.inst)}</span>` : ''}</div><p class="hito-txt">${esc(h.texto)}</p></div>`).join('')}</div>
-          <div class="timeline"><span class="tl-line"></span>${O.tunel.hitos.map((h, i) => `<span class="tl-star" data-i="${i}" style="--x:${(i / (O.tunel.hitos.length - 1)) * 100}%"><i></i><b>${esc(h.anio)}</b><em>${esc(h.inst || '')}</em></span>`).join('')}</div>
+          <div class="photo-strip">${O.tunel.hitos.map((h, i) => `<figure class="tl-star" data-i="${i}" style="--i:${i}"><span class="ps-photo">${hitoPhoto(h)}</span><figcaption><b>${esc(h.anio)}</b><em>${esc(h.inst || '')}</em></figcaption></figure>`).join('')}</div>
           <div class="narrator"><img data-src="${C.personajes.mascota.img}" alt="">${C.personajes.mascota.pleca ? `<span class="narrator-tag">${esc(C.personajes.mascota.pleca)}</span>` : ''}<span class="bubble">${esc(O.tunel.voz)}</span></div>
           <p class="caption caption-top">${esc(O.tunel.titulo)}</p>
         </div>
