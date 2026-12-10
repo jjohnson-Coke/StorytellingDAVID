@@ -770,3 +770,37 @@ svg .b { transform: none; filter: none; }
 .s-platica.closing .g-quote { opacity: 1; }
 .s-platica .g-remate:not(:has(.in)) { display: none; }
 .s-cierre .g-lineas:not(:has(.in)), .s-cierre .g-cont:not(:has(.in)) { display: none; }
+
+/* ===== Línea del tiempo de la ceremonia ===== */
+.s-linea-ceremonia { --eu: #F3E6C8; }
+.lc-t { position: absolute; left: 160px; top: 170px; margin: 0; font-size: 76px; font-weight: 700; letter-spacing: -.01em; opacity: 0; transform: translateY(20px); transition: 1s var(--ease) .2s; }
+.s-linea-ceremonia.is-active .lc-t { opacity: 1; transform: none; }
+.lc { position: absolute; left: 160px; right: 160px; top: 520px; height: 120px; }
+.lc-ticks span { position: absolute; left: calc(var(--x) * 1%); top: -52px; transform: translateX(-50%); font-size: 22px; font-weight: 600; color: var(--muted); letter-spacing: .04em; opacity: 0; transition: opacity .8s var(--ease) .9s; }
+.lc-ticks span:first-child { transform: none; } .lc-ticks span:last-child { transform: translateX(-100%); }
+.s-linea-ceremonia.is-active .lc-ticks span { opacity: 1; }
+.lc-track { position: absolute; inset: 0 0 auto 0; height: 64px; border-radius: 14px; overflow: hidden; background: rgba(18,34,46,.5); }
+.lc-seg { position: absolute; top: 0; bottom: 0; left: calc(var(--x) * 1%); width: calc(var(--w) * 1%); background: linear-gradient(180deg, rgba(108,180,228,.55), rgba(42,84,110,.65)); border-right: 2px solid var(--bg-0, #0B141B); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease) calc(.3s + var(--i) * .12s), opacity .8s var(--ease), filter .8s var(--ease); }
+.s-linea-ceremonia.is-active .lc-seg { transform: none; }
+.lc-seg.eu { background: var(--eu); box-shadow: 0 0 18px rgba(243,230,200,.6); border-right: 0; z-index: 2; }
+.lc-n { position: absolute; left: 0; right: 0; top: 84px; padding-right: 8px; font-size: 22px; font-weight: 600; line-height: 1.2; color: var(--white); white-space: normal; }
+.lc-track { overflow: visible; }
+.lc-seg:first-child { border-radius: 14px 0 0 14px; } .lc-seg:last-child { border-radius: 0 14px 14px 0; border-right: 0; }
+/* Paso 1: todo lo demás se apaga; Don Eugenio brilla */
+.s-linea-ceremonia.show-eu .lc-seg:not(.eu) { opacity: .28; filter: saturate(.4); }
+.s-linea-ceremonia.show-eu .lc-seg.eu { animation: euPulse 1.8s var(--ease) infinite; }
+@keyframes euPulse { 50% { box-shadow: 0 0 34px rgba(243,230,200,.95); } }
+.lc-eu { position: absolute; left: calc(var(--x) * 1%); bottom: 64px; width: 0; }
+.lc-eu-line { position: absolute; left: -1px; bottom: 0; width: 2px; height: 150px; background: linear-gradient(transparent, var(--eu)); transform: scaleY(0); transform-origin: bottom; transition: transform .7s var(--ease) calc(var(--k) * .35s); }
+.lc-eu-card { position: absolute; bottom: 150px; left: 0; transform: translate(-50%, 12px); white-space: nowrap; text-align: center; padding: 14px 22px; border-radius: 16px; border: 1px solid rgba(243,230,200,.55); background: rgba(40,34,24,.85); box-shadow: 0 0 30px rgba(243,230,200,.18); opacity: 0; transition: opacity .7s var(--ease) calc(.4s + var(--k) * .35s), transform .7s var(--ease) calc(.4s + var(--k) * .35s); }
+.lc-eu-card b { display: block; font-size: 26px; color: var(--eu); }
+.lc-eu-card span { display: block; margin-top: 4px; font-size: 18px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.s-linea-ceremonia.show-eu .lc-eu-line { transform: none; }
+.s-linea-ceremonia.show-eu .lc-eu-card { opacity: 1; transform: translate(-50%, 0); }
+.s-linea-ceremonia.show-eu .lc-n { opacity: .45; transition: opacity .8s var(--ease); }
+/* Paso 2: el remate */
+.lc-rem { position: absolute; left: 160px; right: 160px; top: 790px; display: flex; align-items: baseline; gap: 28px; }
+.lc-rem p { margin: 0; opacity: 0; transform: translateY(20px); filter: blur(8px); transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease); }
+.lc-r1 { font-size: 72px; font-weight: 700; color: var(--eu); }
+.lc-r2 { font-size: 38px; font-weight: 500; color: var(--muted); transition-delay: .5s !important; }
+.s-linea-ceremonia.show-rem .lc-rem p { opacity: 1; transform: none; filter: none; }

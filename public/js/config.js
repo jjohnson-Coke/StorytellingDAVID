@@ -22,6 +22,8 @@ export const quotes = {
 /** Escenas en orden. `name` es el tooltip de los puntitos; `id` se usa en la URL (#/id o #/número). */
 export const scenes = [
   { id: 'portada',      name: 'Portada' },
+  { id: 'agenda',       name: 'Agenda' },
+  { id: 'linea-ceremonia', name: 'La ceremonia · Línea del tiempo' },
   { id: 'gran-idea',    name: 'La gran idea' },
   { id: 'personajes',   name: 'Los personajes' },
   { id: 'tres-actos',   name: 'La experiencia en 3 actos' },
@@ -34,7 +36,6 @@ export const scenes = [
   { id: 'cierre',       name: 'Acto III · Cierre' },
   { id: 'epilogo',      name: 'Epílogo · El nuevo rumbo' },
   { id: 'final',        name: 'Frase final' },
-  { id: 'agenda',       name: 'Agenda' },
 ];
 
 export const config = {
@@ -241,7 +242,27 @@ export const config = {
     linea3: 'Naciste para aprender. Y no te vas a detener.',
   },
 
-  /* 12 · AGENDA (después de la frase final). Un clic en las pestañas cambia de agenda. */
+  /* LÍNEA DEL TIEMPO DE LA CEREMONIA (tercera slide).
+     Muestra todos los momentos de 6:00 a 7:00 PM, a escala, y marca dónde participa Don Eugenio.
+     `min`: duración en minutos (a escala en la barra). VERIFICAR con producción: son estimadas, salvo 6:00, 6:55 y 7:00 (agenda interna).
+     `eugenio: true` = participación de Don Eugenio (recreación de voz). */
+  lineaCeremonia: {
+    label: 'La ceremonia · 6:00 – 7:00 PM',
+    titulo: 'Una hora de ceremonia.',
+    inicio: [18, 0], // 6:00 PM
+    momentos: [
+      { nombre: 'Bienvenida e introducción', min: 10 },
+      { nombre: 'La plática', min: 0.5, eugenio: true, nota: 'Don Eugenio · 30 s' },
+      { nombre: 'El reto', min: 9.5 },
+      { nombre: 'La revelación · Lanzamiento TEC360', min: 30 },
+      { nombre: 'Agradecimiento', min: 0.5, eugenio: true, nota: 'Don Eugenio · 30 s' },
+      { nombre: 'Cierre', min: 4.5 },
+      { nombre: 'Espectáculo', min: 5 },
+    ],
+    remate: ['1 minuto de 60.', 'Pocas palabras, en el momento justo.'],
+  },
+
+  /* 12 · AGENDA (segunda slide). Un clic en las pestañas cambia de agenda. */
   agenda: {
     label: 'Agenda',
     titulo: ['Una noche', 'que emociona'],

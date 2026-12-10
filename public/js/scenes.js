@@ -761,6 +761,32 @@ export const SCENES = {
     render(ctx) { ctx.stars.setBrightness(0.45); },
   },
 
+  /* LÍNEA DEL TIEMPO DE LA CEREMONIA (a escala; resalta a Don Eugenio) ----- */
+  'linea-ceremonia': {
+    steps: 2,
+    build(el) {
+      const L = C.lineaCeremonia;
+      const total = L.momentos.reduce((a, m) => a + m.min, 0);
+      const hhmm = (min) => { const t = L.inicio[0] * 60 + L.inicio[1] + min; const h = Math.floor(t / 60) % 12 || 12; const m = Math.round(t % 60); return `${h}:${String(m).padStart(2, '0')}`; };
+      let acc = 0;
+      const segs = L.momentos.map((m, i) => { const x = acc / total * 100, w = m.min / total * 100; const r = { ...m, i, x, w, t: hhmm(acc) }; acc += m.min; return r; });
+      const ticks = [...segs.filter((g, i) => !(i && segs[i - 1].eugenio)).map((g) => g.x), 100]; // horas redondas: no marca el inicio justo después de una participación de 30 s
+      el.innerHTML = `${label(L.label)}
+        <h2 class="lc-t">${esc(L.titulo)}</h2>
+        <div class="lc">
+          <div class="lc-ticks">${ticks.map((x) => `<span style="--x:${x}">${hhmm(x / 100 * total)}</span>`).join('')}</div>
+          <div class="lc-track">${segs.map((g) => `<div class="lc-seg${g.eugenio ? ' eu' : ''}" style="--x:${g.x};--w:${g.w};--i:${g.i}">${g.eugenio ? '' : `<span class="lc-n">${esc(g.nombre)}</span>`}</div>`).join('')}</div>
+          ${segs.filter((g) => g.eugenio).map((g, k) => `<div class="lc-eu" style="--x:${g.x + g.w / 2};--k:${k}"><span class="lc-eu-line"></span><div class="lc-eu-card"><b>${esc(g.nombre)}</b><span>${esc(g.nota)}</span></div></div>`).join('')}
+        </div>
+        <div class="lc-rem"><p class="lc-r1">${esc(L.remate[0])}</p><p class="lc-r2">${esc(L.remate[1])}</p></div>`;
+    },
+    render(ctx, n) {
+      ctx.stars.setBrightness(0.35);
+      ctx.el.classList.toggle('show-eu', n >= 1);
+      ctx.el.classList.toggle('show-rem', n >= 2);
+    },
+  },
+
   /* 11 · FRASE FINAL ------------------------------------------------------- */
   final: {
     steps: 2,
