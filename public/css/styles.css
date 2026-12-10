@@ -804,3 +804,5 @@ svg .b { transform: none; filter: none; }
 .lc-r1 { font-size: 72px; font-weight: 700; color: var(--eu); }
 .lc-r2 { font-size: 38px; font-weight: 500; color: var(--muted); transition-delay: .5s !important; }
 .s-linea-ceremonia.show-rem .lc-rem p { opacity: 1; transform: none; filter: none; }
+/* Túnel: el título baja para no chocar con la mascota y su globo (queda entre los pasos y las fotos) */
+.panel-tunel .caption-top { top: 236px; font-size: 42px; }
