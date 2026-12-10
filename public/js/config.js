@@ -172,13 +172,14 @@ export const config = {
   /* 6 · ACTO III · MOMENTO 1 · LA PLÁTICA (voz en off de un narrador; Don Eugenio solo dice su cita aprobada) */
   platica: {
     label: 'Acto III · La plática',
-    vozTag: 'Voz en off',
-    /* Guion completo del narrador (~30 s). Referencia para la voz en off; en pantalla van las líneas de abajo. */
-    guion: 'Monterrey, hace más de 80 años. Don Eugenio Garza Sada platica con Antonio L. Rodríguez. Hablan de algo enorme: educar no solo a los jóvenes… también a quienes ya trabajan. Una idea gigante. Y empezó así de simple: con una conversación. Don Eugenio lo tenía claro: [cita]. Esa conversación sembró una idea que, hasta hoy, sigue viva.',
+    /* Etiqueta según quién habla: narrador (voz en off) o recreación de voz de Don Eugenio (solo dice su cita aprobada) */
+    vozTag: { narrador: 'Voz en off', eugenio: 'Recreación de voz · Don Eugenio' },
+    /* Guion completo (~30 s). Referencia para la grabación; en pantalla van las líneas de abajo. */
+    guion: 'Monterrey, hace más de 80 años. Don Eugenio Garza Sada platica con Antonio L. Rodríguez. De esa plática nace una idea enorme: educar no solo a los jóvenes, también a quienes ya trabajan. Una idea gigante. Y empezó así de simple: con una conversación. [Recreación de voz de Don Eugenio: cita]. Esa conversación sembró una idea que, hasta hoy, sigue viva.',
     /* Un clic por línea (máquina de escribir) */
     narracion: [
       'Hace más de 80 años, Don Eugenio platica con Antonio L. Rodríguez.',
-      'Educar no solo a los jóvenes… también a quienes ya trabajan.',
+      'De esa plática nace una idea: educar no solo a jóvenes, también a quienes ya trabajan.',
       'Una idea gigante. Un comienzo sencillo.',
     ],
     cita: 'sencillez', // clave de `quotes`
@@ -211,9 +212,9 @@ export const config = {
   /* 9 · ACTO III · CIERRE · LA MÁQUINA DE ESCRIBIR (voz en off; agradecimiento a Don Eugenio) */
   cierre: {
     label: 'Acto III · Cierre',
-    vozTag: 'Voz en off',
-    /* Guion completo del narrador (~30 s). Referencia para la voz en off. */
-    guion: 'Don Eugenio creía en algo muy sencillo y muy poderoso: [cita]. Más de 80 años después, esa idea sigue viva. En cada persona que aprende. En cada organización que se transforma. Hoy, con TEC360, seguimos comprometidos con mejorar la vida de las personas. Gracias, Don Eugenio.',
+    vozTag: { narrador: 'Voz en off', eugenio: 'Recreación de voz · Don Eugenio' },
+    /* Guion completo (~30 s). Referencia para la grabación. */
+    guion: 'Don Eugenio creía en algo muy sencillo y muy poderoso. [Recreación de voz de Don Eugenio: cita]. Más de 80 años después, esa idea sigue viva. En cada persona que aprende. En cada organización que se transforma. Hoy, con TEC360, seguimos comprometidos con mejorar la vida de las personas. Gracias, Don Eugenio.',
     cita: 'educacion', // clave de `quotes`
     /* Un clic por línea después de la cita */
     lineas: [

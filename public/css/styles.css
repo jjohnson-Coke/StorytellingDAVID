@@ -718,13 +718,8 @@ svg .b { transform: none; filter: none; }
 .s-revelacion:not([data-phase="3"]) .giant > span { transition-delay: 0s; transition-duration: .7s; }
 
 /* Voz en off: etiqueta discreta en la plática y el cierre */
-.vo-tag { position: absolute; left: 200px; top: 150px; display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-2); padding: 8px 16px; border-radius: 99px; border: 1px solid rgba(108,180,228,.45); background: rgba(18,34,46,.8); }
-.vo-tag::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: blink 1.6s steps(1) infinite; }
 
 /* Plática: narración → cita → remate */
-.s-platica .g-remate { display: none; }
-.s-platica.closing .g-remate { display: flex; }
-.s-platica.closing .g-narr { display: none; }
 .s-platica .tw-remate { color: var(--accent); font-weight: 500; font-size: 50px; text-shadow: 0 0 30px rgba(108,180,228,.45); }
 .s-platica.closing .g-quote { opacity: .55; }
 
@@ -739,3 +734,39 @@ svg .b { transform: none; filter: none; }
 .s-cierre .linea { font-size: 40px; }
 .s-cierre .tw-close .cont { font-size: 44px; }
 .s-cierre .gracias { font-size: 54px; }
+
+/* ===== Plática y cierre: animaciones de texto v2 ===== */
+/* Quién habla: voz en off (narrador) ↔ recreación de voz de Don Eugenio (crossfade) */
+.vo-tag { position: absolute; left: 200px; top: 150px; display: grid; font-size: 16px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.vo-tag .vt { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 12px; width: max-content; padding: 8px 16px; border-radius: 99px; transition: opacity .7s var(--ease), transform .7s var(--ease), filter .7s var(--ease); }
+.vo-tag .vt-n { color: var(--accent-2); border: 1px solid rgba(108,180,228,.45); background: rgba(18,34,46,.8); }
+.vo-tag .vt-n::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: blink 1.6s steps(1) infinite; }
+.vo-tag .vt-e { color: #F3E6C8; border: 1px solid rgba(243,230,200,.55); background: rgba(40,34,24,.75); box-shadow: 0 0 24px rgba(243,230,200,.18); opacity: 0; transform: translateY(-8px); filter: blur(4px); }
+[data-voz="eugenio"] .vo-tag .vt-n { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+[data-voz="eugenio"] .vo-tag .vt-e { opacity: 1; transform: none; filter: none; }
+.wave { display: inline-flex; align-items: center; gap: 3px; height: 16px; }
+.wave b { width: 3px; height: 100%; border-radius: 2px; background: currentColor; animation: wave 1s var(--ease) infinite; }
+.wave b:nth-child(2) { animation-delay: .15s; } .wave b:nth-child(3) { animation-delay: .3s; } .wave b:nth-child(4) { animation-delay: .45s; }
+@keyframes wave { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+
+/* Cada línea nueva entra suave (sube y se enfoca) mientras se teclea; las anteriores pasan a segundo plano */
+.s-platica .tw-line, .s-cierre .tw-line { transition: opacity .9s var(--ease), font-size .9s var(--ease), color .9s var(--ease), filter .9s var(--ease); }
+.s-platica .tw-line.in.cur, .s-cierre .tw-line.in.cur { animation: lineIn .9s var(--ease) both; }
+@keyframes lineIn { from { opacity: 0; transform: translateY(18px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+.s-platica .tw-line.past, .s-cierre .tw-line.past { opacity: .5; }
+.s-platica .tw-line.sign.past, .s-cierre .tw-line.sign.past { opacity: .6; }
+
+/* La cita de Don Eugenio: su voz se distingue con una línea cálida a la izquierda */
+.s-platica .g-quote, .s-cierre .g-quote { position: relative; padding-left: 30px; }
+.s-platica .g-quote::before, .s-cierre .g-quote::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: linear-gradient(#F3E6C8, rgba(243,230,200,.1)); box-shadow: 0 0 14px rgba(243,230,200,.35); transform-origin: top; animation: barIn 1.2s var(--ease) both; }
+@keyframes barIn { from { transform: scaleY(0); opacity: 0; } to { transform: none; opacity: 1; } }
+[data-voz="eugenio"] .tw-line.quote.cur { color: #FFF8EA; text-shadow: 0 0 34px rgba(243,230,200,.25); }
+
+/* Plática: la narración se repliega con suavidad al llegar la cita y desaparece en el remate */
+.s-platica .g-narr { max-height: 420px; overflow: hidden; transition: opacity 1.2s var(--ease), transform 1.2s var(--ease), max-height 1.2s var(--ease); }
+.s-platica.quoting .g-narr { opacity: .75; }
+.s-platica.closing .g-narr { opacity: 0; max-height: 0; transform: translateY(-20px); }
+.s-platica .g-quote { transition: opacity 1.2s var(--ease); }
+.s-platica.closing .g-quote { opacity: 1; }
+.s-platica .g-remate:not(:has(.in)) { display: none; }
+.s-cierre .g-lineas:not(:has(.in)), .s-cierre .g-cont:not(:has(.in)) { display: none; }

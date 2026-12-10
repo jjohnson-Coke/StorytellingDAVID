@@ -179,10 +179,16 @@ function clearTyped(line) { $(line, '.tw-text').textContent = ''; line.classList
 /* Máquina de escribir por pasos: seq[k] son las líneas del clic k+1 ([línea, texto, pausa]).
    Lo de clics anteriores aparece ya escrito; solo se teclea lo del clic actual. */
 function typeSteps(ctx, seq, n, instant, kb, first) {
-  seq.flat().forEach(([l]) => clearTyped(l));
-  if (n === 0) { first.classList.add('in'); first.appendChild(ctx.cursor); return; }
-  seq.slice(0, n - 1).flat().forEach(([l, t]) => setTyped(l, t));
+  // Lo de clics anteriores se queda escrito y pasa a segundo plano (sin borrarse, para que la transición sea suave);
+  // solo se teclea lo del clic actual, que entra con su propia animación.
+  seq.forEach((group, k) => group.forEach(([l, t]) => {
+    l.classList.remove('cur');
+    if (k < n - 1) { if (l.classList.contains('in')) $(l, '.tw-text').textContent = t; else setTyped(l, t); l.classList.add('past'); }
+    else { clearTyped(l); l.classList.remove('past'); }
+  }));
+  if (n === 0) { first.classList.add('in', 'cur'); first.appendChild(ctx.cursor); return; }
   const now = seq[n - 1] || [];
+  now.forEach(([l]) => l.classList.add('cur'));
   if (instant) { now.forEach(([l, t]) => setTyped(l, t)); const last = now.at(-1); if (last) last[0].appendChild(ctx.cursor); return; }
   ctx.busy(true);
   (async () => {
@@ -190,6 +196,11 @@ function typeSteps(ctx, seq, n, instant, kb, first) {
     ctx.busy(false);
   })();
 }
+/* Etiqueta de quién habla: narrador (voz en off) o recreación de voz de Don Eugenio */
+function vozTagHTML(t) {
+  return `<div class="vo-tag"><span class="vt vt-n">${t.narrador}</span><span class="vt vt-e"><i class="wave"><b></b><b></b><b></b><b></b></i>${t.eugenio}</span></div>`;
+}
+
 
 /* ==========================================================================
    ESCENAS
@@ -507,7 +518,7 @@ export const SCENES = {
     build(el) {
       const P = C.platica;
       el.innerHTML = `${label(P.label)}
-        <div class="vo-tag">${P.vozTag}</div>
+        ${vozTagHTML(P.vozTag)}
         <div class="typewriter">
           <div class="tw-group g-narr">${P.narracion.map(() => '<p class="tw-line narr"><span class="tw-text"></span></p>').join('')}</div>
           <div class="tw-group g-quote"><p class="tw-line quote"><span class="tw-text"></span></p><p class="tw-line sign"><span class="tw-text"></span></p></div>
@@ -527,6 +538,7 @@ export const SCENES = {
       ];
       el.classList.toggle('quoting', n > N);
       el.classList.toggle('closing', n > N + 1);
+      el.dataset.voz = n === N + 1 ? 'eugenio' : 'narrador';
       typeSteps(ctx, seq, n, instant, $(el, '.keyboard'), narr[0]);
     },
   },
@@ -656,7 +668,7 @@ export const SCENES = {
     build(el) {
       const K = C.cierre;
       el.innerHTML = `${label(K.label)}
-        <div class="vo-tag">${K.vozTag}</div>
+        ${vozTagHTML(K.vozTag)}
         <div class="typewriter tw-close">
           <div class="tw-group g-quote"><p class="tw-line quote"><span class="tw-text"></span></p><p class="tw-line sign"><span class="tw-text"></span></p></div>
           <div class="tw-group g-lineas">${K.lineas.map(() => '<p class="tw-line linea"><span class="tw-text"></span></p>').join('')}</div>
@@ -674,6 +686,7 @@ export const SCENES = {
         [[$(el, '.gracias'), K.gracias, 700], [$(el, '.sign-tec'), K.firma, 700]],
       ];
       el.classList.toggle('continued', n >= 2);
+      el.dataset.voz = n === 1 ? 'eugenio' : 'narrador';
       ctx.stars.setBrightness(n >= 2 ? 0.45 : 0.12);
       typeSteps(ctx, seq, n, instant, $(el, '.keyboard'), $(el, '.quote'));
     },
