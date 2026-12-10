@@ -38,12 +38,13 @@ export const scenes = [
 ];
 
 export const config = {
-  brand: { name: 'TEC360', tagline: 'El rumbo' },
+  /* Claim de campaña: aparece en portada, revelación, cierre y frase final */
+  brand: { name: 'TEC360', tagline: 'Tú. Sin límites.' },
 
   /* 1 · LA GRAN IDEA */
   granIdea: {
     label: 'La gran idea',
-    linea1: 'El trabajo y la vida cambian más rápido de lo que aprendemos.',
+    linea1: 'Nacimos para aprender. Pero el mundo cambia más rápido que nosotros.',
     linea2: 'Hoy, millones se preguntan: ¿y ahora qué sigue?',
   },
 
@@ -55,7 +56,7 @@ export const config = {
       label: 'El compañero · Apoyo',
       pleca: 'Mascota oficial de TEC360',
       nombre: 'La mascota',
-      rol: 'Acompaña a la heroína y le da herramientas.',
+      rol: 'Se mueve contigo: acompaña a la heroína y le da herramientas.',
       img: 'assets/img/mascota-v2.svg',
       stats: [
         { k: 'Acompañar', v: 95 },
@@ -68,7 +69,7 @@ export const config = {
       badge: 'P1',
       pleca: 'Directiva',
       nombre: 'La protagonista',
-      rol: 'Directiva, curiosa y valiente. Quiere saber qué sigue.',
+      rol: 'Directiva. Abierta, curiosa y valiente. Nació para aprender.',
       img: 'assets/img/protagonista.svg',
       stats: [
         { k: 'Curiosidad', v: 90 },
@@ -116,7 +117,7 @@ export const config = {
       staff: { img: 'assets/img/concierge.svg', etiqueta: 'Concierge · Equipo TEC360' },
     },
     tunel: {
-      titulo: 'Los momentos que han marcado nuestro rumbo.',
+      titulo: 'Aprendimos. Crecimos. Nos adaptamos. Evolucionamos.',
       voz: 'La mascota narra el viaje…',
       nota: { hora: '5:00 – 5:55 PM', texto: 'Grupos de máx. 20 cruzan el túnel hacia el Playground' },
       /* Hitos de EDUCACIÓN CONTINUA (Tec de Monterrey · Tecmilenio · TEC360).
@@ -146,7 +147,7 @@ export const config = {
     nota: { hora: '5:45 PM', texto: 'Se abren las puertas del Ágora · videos TEC360' },
     /* Playground 360 · islas de experiencia.
        icon: robot | birrete | esfera | espejo | busqueda | microfono | chat */
-    playground: { titulo: 'Playground 360', etiqueta: 'Islas de experiencias' },
+    playground: { titulo: 'Playground 360', etiqueta: 'Donde la tecnología se encuentra con lo humano' },
     islas: [
       { nombre: 'Avatares del Futuro', icon: 'robot' },
       { nombre: 'Masterclasses',       icon: 'birrete' },
@@ -181,10 +182,10 @@ export const config = {
   /* 7 · ACTO III · MOMENTO 2 · EL RETO */
   problema: {
     label: 'Acto III · El reto',
-    texto: 'La IA transforma el trabajo. Personas y organizaciones se preguntan: ¿y ahora qué sigue?',
+    texto: 'El futuro nos está alcanzando. Personas y organizaciones se preguntan: ¿y ahora qué sigue?',
     /* Fuerzas del reto actual que flotan alrededor de las personas que se preguntan qué sigue */
     retos: ['Inteligencia artificial', 'Habilidades que caducan', 'Trabajos que se transforman', 'Carreras más largas', 'Equipos por reconvertir'],
-    viaje: 'Ella y su compañero emprenden el viaje para activar TEC360.',
+    viaje: 'Nadie puede hacerlo solo. Ella y su compañero van a activar TEC360.',
   },
 
   /* 8 · ACTO III · MOMENTO 3 · LA REVELACIÓN */
@@ -192,11 +193,11 @@ export const config = {
     label: 'Acto III · La revelación',
     emocion: 'Asombro',
     cuenta: ['3', '2', '1'],
-    gigante: ['Todo lo que viviste hoy…', 'es TEC360.'],
+    gigante: ['Todo lo que viviste hoy…', 'es TEC360.', 'Tú. Sin límites.'],
     invitados: 48, // mini tarjetas de fondo
     rumbo: {
       titulo: 'Siguiente paso: 100.',
-      texto: 'Ella y su organización ya tienen dónde aprender, en cada etapa de su vida.',
+      texto: 'Un ecosistema que se mueve con ella y su organización, toda la vida.',
       chips: ['Personal', 'Profesional', 'Toda la vida'],
     },
   },
@@ -207,13 +208,13 @@ export const config = {
     cita: 'educacion', // clave de `quotes`
     pausaMs: 1500,
     continuacion: '…y seguimos comprometidos con mejorar la vida de las personas. Gracias, Don Eugenio.',
-    firma: '— TEC360',
+    firma: '— TEC360 · Tú. Sin límites.',
   },
 
   /* 10 · EPÍLOGO */
   epilogo: {
     label: 'Epílogo · El nuevo rumbo',
-    momento: 'Networking',
+    momento: 'Networking · Nuevas conexiones, nuevas comunidades',
     nota: { hora: '7:00 PM', texto: 'Arranca el networking en el Playground' },
     texto: 'Ahora forman parte de la comunidad TEC360.',
   },
@@ -222,6 +223,7 @@ export const config = {
   final: {
     linea1: 'Hace más de 80 años, Don Eugenio le dio rumbo a la educación en México.',
     linea2: 'Hoy, TEC360 le da rumbo a cada persona, toda su vida.',
+    linea3: 'Naciste para aprender. Y no te vas a detener.',
   },
 
   /* 12 · AGENDA (después de la frase final). Un clic en las pestañas cambia de agenda. */

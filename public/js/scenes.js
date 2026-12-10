@@ -577,7 +577,7 @@ export const SCENES = {
         <div class="flash"></div>
         <svg class="links" viewBox="0 0 1920 1080">${links}</svg>
         <div class="r-islands">${isl.map((is, i) => `<div class="r-island" style="--x:${pos[i][0]}px;--y:${pos[i][1]}px;--fx:${from[i][0]}px;--fy:${from[i][1]}px;--d:${i * 110}ms">${islandSVG(is.icon)}<span>${esc(is.nombre)}</span></div>`).join('')}</div>
-        <h1 class="giant"><span class="g1">${esc(R.gigante[0])}</span><span class="g2">${R.gigante[1].split(C.brand.name).map(esc).join(`<span class="giant-logo">${orbitSVG('back', 'giant')}${orbitSVG('front', 'giant')}<span class="logo-word"><span class="w-tec">TEC</span><span class="w-360">360</span></span></span>`)}</span></h1>
+        <h1 class="giant"><span class="g1">${esc(R.gigante[0])}</span><span class="g2">${R.gigante[1].split(C.brand.name).map(esc).join(`<span class="giant-logo">${orbitSVG('back', 'giant')}${orbitSVG('front', 'giant')}<span class="logo-word"><span class="w-tec">TEC</span><span class="w-360">360</span></span></span>`)}</span>${R.gigante[2] ? `<span class="g3">${esc(R.gigante[2])}</span>` : ''}</h1>
         <div class="crowd">${crowd}</div>
         <div class="hero-final">${card(h, 'card--hero card--final')}</div>
         <div class="hero-msg b" data-build="5"><h2 class="hm-t">${esc(R.rumbo.titulo)}</h2><p class="hm-p">${esc(R.rumbo.texto)}</p>
@@ -768,12 +768,14 @@ export const SCENES = {
       el.innerHTML = `<div class="final">
           <p class="f1 b" data-build="0">${esc(F.linea1)}</p>
           <p class="f2 b" data-build="1">${hl}</p>
-          <div class="final-logo"><div class="logo-word"><span class="w-tec">TEC</span><span class="w-360">360</span></div></div>
+          ${F.linea3 ? `<p class="f3">${esc(F.linea3)}</p>` : ''}
+          <div class="final-logo"><div class="logo-word"><span class="w-tec">TEC</span><span class="w-360">360</span></div><p class="final-tag">${esc(C.brand.tagline)}</p></div>
         </div>`;
     },
     render(ctx, n, { instant }) {
       const { el, stars } = ctx;
       el.classList.remove('show-logo');
+      el.classList.toggle('closing', n >= 2); // las dos frases dan paso al cierre de campaña
       stars.setBrightness(n >= 2 ? 0.9 : 0.6);
       if (n < 2) { stars.release(); return; }
       const word = $(el, '.final-logo .logo-word');
@@ -781,6 +783,8 @@ export const SCENES = {
       if (instant) { stars.release(); el.classList.add('show-logo'); return; }
       ctx.busy(true);
       (async () => {
+        await ctx.sleep(ctx.RM ? 0 : 1600); // primero se lee "Naciste para aprender…"
+        if (!ctx.alive()) return;
         stars.formText(C.brand.name, rect, { sizeRatio: 1, duration: ctx.RM ? 1 : 4600 });
         await ctx.sleep(ctx.RM ? 200 : 4400);
         el.classList.add('show-logo');
