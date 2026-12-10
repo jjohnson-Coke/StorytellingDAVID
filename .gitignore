@@ -1,3 +1,7 @@
 node_modules/
 .wrangler/
 .dev.vars
+scripts/ppt/assets/
+scripts/ppt/node_modules/
+scripts/ppt/config.mjs
+scripts/ppt/*.pptx
