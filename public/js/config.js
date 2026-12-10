@@ -174,7 +174,7 @@ export const config = {
     label: 'Acto III · La plática',
     vozTag: 'Voz en off',
     /* Guion completo del narrador (~30 s). Referencia para la voz en off; en pantalla van las líneas de abajo. */
-    guion: 'Monterrey, hace más de 80 años. Don Eugenio Garza Sada platica con Antonio L. Rodríguez. Hablan de algo enorme: educar no solo a los jóvenes… también a quienes ya trabajan. Una idea gigante. Y empezó así de simple: con una conversación. Don Eugenio lo tenía claro: [cita]. Esa conversación nunca terminó. Esta noche, da su siguiente paso.',
+    guion: 'Monterrey, hace más de 80 años. Don Eugenio Garza Sada platica con Antonio L. Rodríguez. Hablan de algo enorme: educar no solo a los jóvenes… también a quienes ya trabajan. Una idea gigante. Y empezó así de simple: con una conversación. Don Eugenio lo tenía claro: [cita]. Esa conversación sembró una idea que, hasta hoy, sigue viva.',
     /* Un clic por línea (máquina de escribir) */
     narracion: [
       'Hace más de 80 años, Don Eugenio platica con Antonio L. Rodríguez.',
@@ -182,7 +182,7 @@ export const config = {
       'Una idea gigante. Un comienzo sencillo.',
     ],
     cita: 'sencillez', // clave de `quotes`
-    remate: 'Esa conversación nunca terminó. Esta noche, da su siguiente paso.',
+    remate: 'Esa conversación sembró una idea que, hasta hoy, sigue viva.',
   },
 
   /* 7 · ACTO III · MOMENTO 2 · EL RETO */
