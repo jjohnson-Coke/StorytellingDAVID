@@ -208,7 +208,7 @@ export const config = {
     cita: 'educacion', // clave de `quotes`
     pausaMs: 1500,
     continuacion: '…y seguimos comprometidos con mejorar la vida de las personas. Gracias, Don Eugenio.',
-    firma: '— TEC360 · Tú. Sin límites.',
+    firma: '— TEC360',
   },
 
   /* 10 · EPÍLOGO */
