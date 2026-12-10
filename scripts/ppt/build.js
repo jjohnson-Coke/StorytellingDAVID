@@ -110,6 +110,7 @@ const W = 13.333, H = 7.5;
   };
   const notes = (s, ...lines) => s.addNotes(lines.join('\n'));
   const LBL = (t) => `✦  ${t.toUpperCase()}`;
+  const shots = (s, files) => files.forEach((f, i) => s.addImage({ path: A(f), x: 0, y: 0, w: W, h: H, objectName: `b${i}|Captura clic ${i}`, altText: `Captura del momento, clic ${i}` }));
   const slide = (master, sec, lbl) => { const s = pres.addSlide({ masterName: master, sectionTitle: sec }); s.transition = 'fade'; if (lbl) s.addText(LBL(lbl), { placeholder: 'label' }); return s; };
 
   // ================= APERTURA =================
@@ -222,7 +223,7 @@ const W = 13.333, H = 7.5;
     stepper(s, 0);
     const k = O.checkin;
     card(s, 5.02, 1.4, { label: k.tarjeta.label, nombre: k.tarjeta.nombre, stats: k.tarjeta.stats }, 'b0|Tarjeta del invitado', { h: 3.6 });
-    T(s, k.titulo, { x: 1.17, y: 5.55, w: 11, h: 0.6, size: 26, bold: true, align: 'center', name: 'b1|Título check-in' });
+    T(s, k.titulo, { x: 1.17, y: 5.85, w: 11, h: 0.6, size: 26, bold: true, align: 'center', name: 'b1|Título check-in' });
     emo(s, O.emocion); nota(s, k.nota.hora, k.nota.texto);
     notes(s, 'ACTO I · EL ORIGEN · 1/3 CHECK-IN', `${k.nota.hora} · ${k.nota.texto}`, 'El QR del invitado se convierte en su tarjeta de jugador (Curiosidad 64 · Siguiente paso 30).', `Clic: "${k.titulo}"`);
   }
@@ -310,12 +311,8 @@ const W = 13.333, H = 7.5;
 
   // ================= ACTO III =================
   pres.addSection({ title: 'Acto III · La revelación' });
-  const vozTags = (s, eugeClicks) => {
-    // narrador visible al inicio; en cada clic de Don Eugenio se cambia la etiqueta
-    pill(s, '●  VOZ EN OFF', { x: 0.9, y: 0.95, w: 1.75, h: 0.34, size: 9, name: eugeClicks.narr0 });
-    pill(s, '|||  RECREACIÓN DE VOZ · DON EUGENIO', { x: 0.9, y: 0.95, w: 3.6, h: 0.34, size: 9, fill: COL.goldDark, ft: 0, line: COL.gold, lt: 30, color: COL.gold, name: eugeClicks.eu });
-    if (eugeClicks.narr1) pill(s, '●  VOZ EN OFF', { x: 0.9, y: 0.95, w: 1.75, h: 0.34, size: 9, fill: COL.surface, ft: 0, name: eugeClicks.narr1 });
-  };
+  const vozNarr = (s) => pill(s, '●  VOZ EN OFF', { x: 0.9, y: 0.95, w: 1.75, h: 0.34, size: 9, name: 'Voz en off' });
+  const vozEu = (s, y, tag) => pill(s, '|||  RECREACIÓN DE VOZ · DON EUGENIO', { x: 1.15, y, w: 3.6, h: 0.34, size: 9, fill: COL.goldDark, ft: 0, line: COL.gold, lt: 30, color: COL.gold, name: `${tag}|Recreación de voz · Don Eugenio` });
   const quoteBlock = (s, y, text, size, tag, firmaTag) => {
     const qh = size / 72 * 2.55;
     rect(s, { x: 0.9, y: y + 0.05, w: 0.04, h: qh + 0.3, fill: COL.gold, glow: COL.gold, blur: 8, go: 0.6, name: tag.replace(/^t/, 'b') + '|Línea de la cita' });
@@ -326,60 +323,53 @@ const W = 13.333, H = 7.5;
   {
     const P = C.platica, N = P.narracion.length;
     const s = slide('ESCENA', 'Acto III · La revelación', P.label);
-    vozTags(s, { narr0: `x${N + 1}|Voz en off`, eu: `b${N + 1},x${N + 2}|Recreación de voz · Don Eugenio`, narr1: `b${N + 2}|Voz en off (regresa)` });
-    P.narracion.forEach((t, i) => T(s, t, { x: 0.9, y: 1.55 + i * 0.5, w: 11.5, h: 0.45, size: 19, color: i === N - 1 ? COL.white : COL.muted, name: `t${i + 1}|Narración ${i + 1}` }));
-    quoteBlock(s, 3.1, Q[P.cita], 26, `t${N + 1}`, `b${N + 1}a`);
-    T(s, P.remate, { x: 0.9, y: 4.75, w: 11.5, h: 0.5, size: 22, bold: true, color: COL.accent, glow: true, name: `t${N + 2}|Remate` });
+    vozNarr(s);
+    P.narracion.forEach((t, i) => T(s, t, { x: 0.9, y: 1.5 + i * 0.5, w: 11.5, h: 0.45, size: 19, color: i === N - 1 ? COL.white : COL.muted, name: `t${i + 1}|Narración ${i + 1}` }));
+    vozEu(s, 3.05, `b${N + 1}`);
+    quoteBlock(s, 3.55, Q[P.cita], 26, `t${N + 1}a`, `b${N + 1}a`);
+    T(s, P.remate, { x: 0.9, y: 5.05, w: 11.5, h: 0.5, size: 22, bold: true, color: COL.accent, glow: true, name: `t${N + 2}|Remate` });
     keyboard(s);
-    notes(s, 'ACTO III · LA PLÁTICA (voz en off · máquina de escribir)', 'Un clic por línea. En la cita, la etiqueta cambia a "Recreación de voz · Don Eugenio"; en el remate regresa a "Voz en off".', '', 'GUION (~30 s):', P.guion, '', `Cita (recreación de voz): “${Q[P.cita]}” ${Q.firma}`);
+    notes(s, 'ACTO III · LA PLÁTICA (voz en off · máquina de escribir)', 'Un clic por línea. La cita entra con la etiqueta "Recreación de voz · Don Eugenio"; el remate vuelve a la voz en off.', '', 'GUION (~30 s):', P.guion, '', `Cita (recreación de voz): “${Q[P.cita]}” ${Q.firma}`);
   }
-  // 14 · El reto
+  // 14 · El reto (capturas del build: así se ve completo)
   {
     const R = C.problema;
-    const s = slide('ESCENA', 'Acto III · La revelación', R.label);
-    const chipX = [0.75, 3.5, 6.25, 2.1, 4.85], chipY = [0.95, 0.95, 0.95, 1.4, 1.4];
-    R.retos.forEach((r, i) => pill(s, r.toUpperCase(), { x: chipX[i] + 1.6, y: chipY[i], w: 2.6, h: 0.32, size: 8, cs: 1, name: `b0|Reto ${r}` }));
-    const ppl = [[1.4, 2.6, 1.1], [2.9, 3.3, 0.8], [4.2, 2.4, 1.2], [5.6, 3.1, 0.9], [7.1, 2.5, 1.15], [8.5, 3.35, 0.75], [9.9, 2.55, 1.1], [11.4, 3.0, 0.95]];
-    ppl.forEach(([cx, top, sc], i) => {
-      person(s, cx, top, sc, { name: 'b0a|Persona' });
-      s.addText('?', { shape: pres.shapes.OVAL, x: cx - 0.17, y: top - 0.45, w: 0.34, h: 0.34, fill: { color: COL.surface }, line: { color: COL.accent, width: 1 }, fontFace: FONT, fontSize: 13, bold: true, color: COL.accent2, align: 'center', valign: 'middle', margin: 0, objectName: 'b0a|Pregunta' });
-    });
-    T(s, R.texto, { x: 1.67, y: 4.75, w: 10, h: 1.0, size: 24, bold: true, align: 'center', name: 'b1,x2|Texto del reto' });
-    // clic 2: ella y su compañero activan TEC360
-    img(s, 'protagonista.png', { cx: 5.75, y: 5.0, h: 0.9, name: 'b2|Protagonista' });
-    img(s, 'mascota-v2.png', { cx: 6.75, y: 4.95, h: 1.0, name: 'b2|Mascota' });
-    circ(s, { cx: 10.9, cy: 4.4, d: 0.32, fill: COL.white, glow: COL.accent2, blur: 20, go: 0.9, name: 'b2|Estrella TEC360' });
-    line(s, 7.3, 5.3, 10.75, 4.5, { color: COL.accent2, w: 1.25, t: 20, name: 'b2a|Camino a TEC360' });
-    T(s, R.viaje, { x: 1.67, y: 6.0, w: 10, h: 0.7, size: 20, bold: true, align: 'center', name: 'b2a|Viaje' });
-    notes(s, 'ACTO III · EL RETO', `Las fuerzas del reto: ${R.retos.join(' · ')}.`, `Clic 1: "${R.texto}"`, `Clic 2: "${R.viaje}"`);
+    const s = slide('PORTADA', 'Acto III · La revelación');
+    shots(s, [0, 1, 2].map((i) => `slide-14-el-reto-clic-${i}.jpg`));
+    notes(s, 'ACTO III · EL RETO (capturas del build)', `Las fuerzas del reto: ${R.retos.join(' · ')}.`, `Clic 1: "${R.texto}"`, `Clic 2: "${R.viaje}"`);
   }
-  // 15 · La revelación (anillo + ecosistema + frase gigante)
+  // 15 · La revelación (cuenta regresiva → anillo → ecosistema)
   {
     const Rv = C.revelacion;
     const s = slide('ESCENA BRILLO', 'Acto III · La revelación', Rv.label);
-    Rv.cuenta.forEach((c, i) => T(s, c, { x: 4.67, y: 2.3, w: 4, h: 2.2, size: 150, bold: true, color: COL.accent2, align: 'center', valign: 'middle', name: `${i ? 'b' + i + 'a' : 'b0'},x${i + 1}|Cuenta ${c}` }));
-    const cx = 6.667, cy = 3.6;
+    Rv.cuenta.forEach((c, i) => T(s, c, { x: 4.67, y: 2.5, w: 4, h: 2.2, size: 150, bold: true, color: COL.accent2, align: 'center', valign: 'middle', name: `${i ? 'b' + i + 'a' : 'b0'},x${i + 1}|Cuenta ${c}` }));
+    const cx = 6.667, cy = 3.75;
     circ(s, { cx, cy, d: 2.3, fill: COL.surface, ft: 20, line: COL.accent2, lw: 2.5, glow: COL.accent, blur: 30, go: 0.9, name: 'b3a|Anillo TEC360' });
     logo(s, { x: cx - 1.3, y: cy - 0.4, w: 2.6, h: 0.8, size: 46, name: 'b3a|Logo TEC360' });
-    const isl = C.exploracion.islas, R2 = 2.55;
+    const isl = C.exploracion.islas, R2 = 2.45;
     isl.forEach((it, i) => {
-      const a = -Math.PI / 2 + i / isl.length * Math.PI * 2, ix = cx + Math.cos(a) * R2 * 1.25, iy = cy + Math.sin(a) * R2 * 0.95;
+      const a = -Math.PI / 2 + i / isl.length * Math.PI * 2, ix = cx + Math.cos(a) * R2 * 1.3, iy = cy + Math.sin(a) * R2 * 0.95;
       line(s, cx + Math.cos(a) * 1.2, cy + Math.sin(a) * 1.2, ix, iy, { color: COL.accent, w: 1, t: 40, name: 'b4|Conexión' });
       img(s, `isla-${it.icon}.png`, { cx: ix, y: iy - 0.45, w: 0.95, name: 'b4|Isla', alt: it.nombre });
       T(s, it.nombre, { x: ix - 0.9, y: iy + 0.35, w: 1.8, h: 0.28, size: 10, bold: true, align: 'center', name: 'b4|Nombre isla' });
     });
-    rect(s, { x: 0, y: 0.7, w: W, h: 6.8, fill: '0B141B', ft: 12, name: 'b5|Velo' });
-    T(s, Rv.gigante[0], { x: 1.17, y: 2.0, w: 11, h: 0.8, size: 44, bold: true, color: COL.muted, align: 'center', name: 'b5a|Todo lo que viviste hoy' });
-    s.addText([{ text: 'es ', options: { color: COL.white } }, { text: 'TEC', options: { color: COL.white } }, { text: '360', options: { color: COL.accent } }, { text: '.', options: { color: COL.white } }], { isTextBox: true, x: 1.17, y: 2.85, w: 11, h: 1.6, fontFace: FONT, fontSize: 96, bold: true, align: 'center', valign: 'middle', margin: 0, objectName: 'b5a|es TEC360', shadow: { type: 'outer', color: COL.accent, blur: 24, offset: 0, angle: 0, opacity: 0.55 } });
-    T(s, Rv.gigante[2], { x: 1.17, y: 4.6, w: 11, h: 0.7, size: 32, bold: true, color: COL.accent2, align: 'center', name: 'b5a|Tú. Sin límites.' });
     emo(s, Rv.emocion);
-    notes(s, 'ACTO III · LA REVELACIÓN', 'Clics 1–3: cuenta regresiva 3, 2, 1 y se enciende el anillo TEC360.', 'Clic 4: las islas del Playground se conectan al centro: todo era un mismo ecosistema.', `Clic 5: "${Rv.gigante.join(' ')}"`);
+    notes(s, 'ACTO III · LA REVELACIÓN', 'Clics 1–3: cuenta regresiva 3, 2, 1 y se enciende el anillo TEC360.', 'Clic 4: las islas del Playground se conectan al centro: todo era un mismo ecosistema.');
+  }
+  // 15b · La revelación (frase gigante)
+  {
+    const Rv = C.revelacion;
+    const s = slide('ESCENA BRILLO', 'Acto III · La revelación', Rv.label);
+    T(s, Rv.gigante[0], { x: 1.17, y: 2.0, w: 11, h: 0.8, size: 44, bold: true, color: COL.muted, align: 'center', name: 'b0|Todo lo que viviste hoy' });
+    s.addText([{ text: 'es ', options: { color: COL.white } }, { text: 'TEC', options: { color: COL.white } }, { text: '360', options: { color: COL.accent } }, { text: '.', options: { color: COL.white } }], { isTextBox: true, x: 1.17, y: 2.85, w: 11, h: 1.6, fontFace: FONT, fontSize: 96, bold: true, align: 'center', valign: 'middle', margin: 0, objectName: 'b1|es TEC360', shadow: { type: 'outer', color: COL.accent, blur: 24, offset: 0, angle: 0, opacity: 0.55 } });
+    T(s, Rv.gigante[2], { x: 1.17, y: 4.6, w: 11, h: 0.7, size: 32, bold: true, color: COL.accent2, align: 'center', name: 'b2|Tú. Sin límites.' });
+    emo(s, Rv.emocion);
+    notes(s, 'ACTO III · LA REVELACIÓN · FRASE', `"${Rv.gigante.join(' ')}"`, 'Un clic por frase.');
   }
   // 16 · Siguiente paso: 100
   {
     const Rv = C.revelacion, P = C.personajes;
     const s = slide('ESCENA BRILLO', 'Acto III · La revelación', Rv.label);
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 12; c++) if (!(c >= 0 && c <= 3)) rect(s, { x: 0.5 + c * 1.04, y: 0.95 + r * 1.42, w: 0.88, h: 1.25, round: 0.08, fill: COL.surface, ft: 55, line: COL.accent, lt: 80, name: 'Invitado' });
     const heroStats = P.heroina.stats.map((st) => (st.conflicto ? { k: st.k, v: 100 } : st));
     card(s, 0.9, 1.05, { ...P.heroina, imgFile: 'protagonista.png', stats: heroStats }, 'b0|Tarjeta protagonista al 100', { hero: true, h: 5.0 });
     rect(s, { x: 4.75, y: 1.6, w: 8.0, h: 4.1, round: 0.1, fill: '0B141B', ft: 15, name: 'b1|Fondo del mensaje' });
@@ -393,32 +383,25 @@ const W = 13.333, H = 7.5;
   {
     const K = C.cierre, Nl = K.lineas.length;
     const s = slide('ESCENA', 'Acto III · La revelación', K.label);
-    vozTags(s, { narr0: 'x1|Voz en off', eu: 'b1,x2|Recreación de voz · Don Eugenio', narr1: 'b2|Voz en off (regresa)' });
-    quoteBlock(s, 1.45, Q[K.cita], 24, 't1', 'b1a');
-    K.lineas.forEach((t, i) => T(s, t, { x: 0.9, y: 3.2 + i * 0.47, w: 11.5, h: 0.42, size: 19, name: `t${i + 2}|Línea ${i + 1}` }));
-    T(s, K.continuacion, { x: 0.9, y: 3.15 + Nl * 0.47 + 0.05, w: 11.5, h: 0.45, size: 21, bold: true, color: COL.accent, glow: true, name: `t${Nl + 2}|Continuación` });
-    T(s, K.gracias, { x: 0.9, y: 3.15 + Nl * 0.47 + 0.6, w: 11.5, h: 0.55, size: 28, bold: true, name: `t${Nl + 3}|Gracias, Don Eugenio` });
-    T(s, K.firma, { x: 0.9, y: 3.15 + Nl * 0.47 + 1.15, w: 6, h: 0.3, size: 13, bold: true, cs: 2, color: COL.accent2, name: `b${Nl + 3}a|Firma TEC360` });
+    vozEu(s, 0.95, 'b1');
+    pill(s, '●  VOZ EN OFF', { x: 0.9, y: 2.8, w: 1.75, h: 0.34, size: 9, name: 'b2|Voz en off' });
+    quoteBlock(s, 1.45, Q[K.cita], 24, 't1a', 'b1a');
+    K.lineas.forEach((t, i) => T(s, t, { x: 0.9, y: 3.3 + i * 0.47, w: 11.5, h: 0.42, size: 19, name: `t${i + 2}|Línea ${i + 1}` }));
+    const y0 = 3.3 + Nl * 0.47;
+    T(s, K.continuacion, { x: 0.9, y: y0 + 0.05, w: 11.5, h: 0.45, size: 21, bold: true, color: COL.accent, glow: true, name: `t${Nl + 2}|Continuación` });
+    T(s, K.gracias, { x: 0.9, y: y0 + 0.6, w: 11.5, h: 0.55, size: 28, bold: true, name: `t${Nl + 3}|Gracias, Don Eugenio` });
+    T(s, K.firma, { x: 0.9, y: y0 + 1.15, w: 6, h: 0.3, size: 13, bold: true, cs: 2, color: COL.accent2, name: `b${Nl + 3}a|Firma TEC360` });
     keyboard(s);
-    notes(s, 'ACTO III · CIERRE (agradecimiento a Don Eugenio · máquina de escribir)', 'Clic 1: la cita con la etiqueta "Recreación de voz · Don Eugenio". Después, un clic por línea con "Voz en off".', '', 'GUION (~30 s):', K.guion, '', `Cita (recreación de voz): “${Q[K.cita]}” ${Q.firma}`);
+    notes(s, 'ACTO III · CIERRE (agradecimiento a Don Eugenio · máquina de escribir)', 'Clic 1: la cita con la etiqueta "Recreación de voz · Don Eugenio". Después, un clic por línea en voz en off.', '', 'GUION (~30 s):', K.guion, '', `Cita (recreación de voz): “${Q[K.cita]}” ${Q.firma}`);
   }
 
   // ================= EPÍLOGO Y CIERRE =================
   pres.addSection({ title: 'Epílogo y cierre' });
   {
     const Ep = C.epilogo;
-    const s = slide('ESCENA', 'Epílogo y cierre', Ep.label);
-    T(s, Ep.momento.toUpperCase(), { x: 1.67, y: 0.65, w: 10, h: 0.3, size: 10, bold: true, cs: 4, color: COL.muted, align: 'center' });
-    const xs = C.exploracion.islas.map((_, i) => 1.4 + i * 1.75);
-    islandRow(s, xs, 1.05, 0.95, 9.5, () => 'b0|Isla');
-    const groups = [[2.0, 3.6], [4.6, 3.9], [7.2, 3.55], [9.9, 3.85]];
-    groups.forEach(([gx, gy], gi) => {
-      [[-0.45, 0.1, 0.8], [0, 0, 0.95], [0.45, 0.12, 0.8]].forEach(([dx, dy, sc]) => person(s, gx + dx, gy + dy, sc, { color: '5E93BC', t: 10, name: `b0a|Grupo ${gi + 1}` }));
-      if (gi) line(s, groups[gi - 1][0] + 0.5, groups[gi - 1][1] + 0.4, gx - 0.5, gy + 0.4, { color: COL.accent2, w: 1, t: 30, dash: 'dash', name: 'b0a|Conexión' });
-    });
-    T(s, Ep.texto, { x: 1.67, y: 5.75, w: 10, h: 0.7, size: 28, bold: true, align: 'center', name: 'b1|Texto epílogo' });
-    nota(s, Ep.nota.hora, Ep.nota.texto);
-    notes(s, 'EPÍLOGO · EL NUEVO RUMBO', `${Ep.nota.hora} · ${Ep.nota.texto}`, Ep.momento, `Clic: "${Ep.texto}"`);
+    const s = slide('PORTADA', 'Epílogo y cierre');
+    shots(s, [0, 1].map((i) => `slide-18-epilogo-clic-${i}.jpg`));
+    notes(s, 'EPÍLOGO · EL NUEVO RUMBO (capturas del build)', `${Ep.nota.hora} · ${Ep.nota.texto}`, Ep.momento, `Clic: "${Ep.texto}"`);
   }
   {
     const F = C.final;
