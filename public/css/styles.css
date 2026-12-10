@@ -713,3 +713,6 @@ svg .b { transform: none; filter: none; }
 .final-logo { flex-direction: column; align-items: center; }
 .final-tag { margin: 26px 0 0; font-size: 46px; font-weight: 600; color: var(--accent-2); opacity: 0; transform: translateY(14px); transition: opacity 1.6s var(--ease) 1.2s, transform 1.6s var(--ease) 1.2s; }
 .s-final.show-logo .final-tag { opacity: 1; transform: none; }
+
+/* Revelación: al avanzar, la frase gigante sale toda junta (sin heredar los retrasos de entrada del logo y el tagline) */
+.s-revelacion:not([data-phase="3"]) .giant > span { transition-delay: 0s; transition-duration: .7s; }
