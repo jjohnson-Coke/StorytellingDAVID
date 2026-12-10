@@ -21,7 +21,7 @@ export default {
     if (!f) { if (/\\.[a-z0-9]+$/i.test(path)) return new Response('Not found', { status: 404, headers: BASE }); path = '/index.html'; f = FILES[path]; }
     const h = new Headers(BASE);
     h.set('Content-Type', f.t);
-    h.set('Cache-Control', path.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache, must-revalidate');
+    h.set('Cache-Control', path.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-store');
     if (req.method === 'HEAD') return new Response(null, { headers: h });
     return new Response(bytes(f), { headers: h });
   },

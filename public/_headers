@@ -6,16 +6,16 @@
 
 # HTML siempre fresco: los cambios se ven al momento de redeployar.
 /
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: no-store
 /index.html
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: no-store
 
-# CSS y JS: siempre se revalidan (son ligeros y no llevan hash en el nombre),
+# CSS y JS: nunca se guardan en caché (son ligeros y no llevan hash en el nombre),
 # así cada redeploy se ve de inmediato.
 /css/*
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: no-store
 /js/*
-  Cache-Control: no-cache, must-revalidate
+  Cache-Control: no-store
 
 # Fuentes e imágenes: caché larga.
 /assets/*
