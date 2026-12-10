@@ -244,6 +244,9 @@ export const SCENES = {
         </div>`;
     },
     render(ctx, n) {
+      // centra la frase 1 sola: la baja la mitad de lo que ocupa la frase 2 (+ separación)
+      const l2 = $(ctx.el, '.l2');
+      ctx.el.style.setProperty('--l1-shift', `${(l2.offsetHeight + 56) / 2}px`);
       ctx.stars.setBrightness(n >= 1 ? 0.22 : 1);
       ctx.el.classList.toggle('is-lost', n >= 1);
     },
