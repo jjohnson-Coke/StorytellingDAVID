@@ -176,6 +176,20 @@ async function type(ctx, line, text, kb) {
 }
 function setTyped(line, text, cursor) { $(line, '.tw-text').textContent = text; line.classList.add('in'); if (cursor) line.appendChild(cursor); }
 function clearTyped(line) { $(line, '.tw-text').textContent = ''; line.classList.remove('in'); }
+/* Máquina de escribir por pasos: seq[k] son las líneas del clic k+1 ([línea, texto, pausa]).
+   Lo de clics anteriores aparece ya escrito; solo se teclea lo del clic actual. */
+function typeSteps(ctx, seq, n, instant, kb, first) {
+  seq.flat().forEach(([l]) => clearTyped(l));
+  if (n === 0) { first.classList.add('in'); first.appendChild(ctx.cursor); return; }
+  seq.slice(0, n - 1).flat().forEach(([l, t]) => setTyped(l, t));
+  const now = seq[n - 1] || [];
+  if (instant) { now.forEach(([l, t]) => setTyped(l, t)); const last = now.at(-1); if (last) last[0].appendChild(ctx.cursor); return; }
+  ctx.busy(true);
+  (async () => {
+    for (const [l, t, wait] of now) { if (wait) await ctx.sleep(wait); if (!ctx.alive()) return; await type(ctx, l, t, kb); }
+    ctx.busy(false);
+  })();
+}
 
 /* ==========================================================================
    ESCENAS
@@ -487,45 +501,33 @@ export const SCENES = {
     },
   },
 
-  /* 6 · ACTO III · LA PLÁTICA (máquina de escribir) ------------------------ */
+  /* 6 · ACTO III · LA PLÁTICA (máquina de escribir + voz en off) ------- */
   platica: {
-    steps: 2,
+    steps: C.platica.narracion.length + 2, // narración (1 clic por línea) → cita → remate
     build(el) {
-      el.innerHTML = `${label(C.platica.label)}
+      const P = C.platica;
+      el.innerHTML = `${label(P.label)}
+        <div class="vo-tag">${P.vozTag}</div>
         <div class="typewriter">
-          <div class="tw-group g-narr">${C.platica.narracion.map(() => '<p class="tw-line narr"><span class="tw-text"></span></p>').join('')}</div>
+          <div class="tw-group g-narr">${P.narracion.map(() => '<p class="tw-line narr"><span class="tw-text"></span></p>').join('')}</div>
           <div class="tw-group g-quote"><p class="tw-line quote"><span class="tw-text"></span></p><p class="tw-line sign"><span class="tw-text"></span></p></div>
+          <div class="tw-group g-remate"><p class="tw-line tw-remate"><span class="tw-text"></span></p></div>
         </div>
         ${keyboardHTML()}`;
     },
     render(ctx, n, { instant }) {
-      const { el } = ctx;
-      ctx.stars.setBrightness(0.12);
-      const kb = $(el, '.keyboard');
-      const narr = $$(el, '.narr'); const [q, s] = [$(el, '.quote'), $(el, '.sign')];
-      const quote = `“${Q[C.platica.cita]}”`;
-      el.classList.toggle('quoting', n >= 2);
-      narr.forEach(clearTyped); clearTyped(q); clearTyped(s);
-      if (n === 0) { $(el, '.g-narr .tw-line').appendChild(ctx.cursor); $(el, '.g-narr .tw-line').classList.add('in'); return; }
-      if (n === 1) {
-        if (instant) { narr.forEach((l, i) => setTyped(l, C.platica.narracion[i])); narr.at(-1).appendChild(ctx.cursor); return; }
-        ctx.busy(true);
-        (async () => {
-          for (let i = 0; i < narr.length; i++) { await type(ctx, narr[i], C.platica.narracion[i], kb); await ctx.sleep(500); }
-          ctx.busy(false);
-        })();
-        return;
-      }
-      narr.forEach((l, i) => setTyped(l, C.platica.narracion[i]));
-      if (instant) { setTyped(q, quote); setTyped(s, Q.firma, ctx.cursor); return; }
-      ctx.busy(true);
-      (async () => {
-        await ctx.sleep(900);
-        await type(ctx, q, quote, kb);
-        await ctx.sleep(700);
-        await type(ctx, s, Q.firma, kb);
-        ctx.busy(false);
-      })();
+      const { el } = ctx; const P = C.platica; const N = P.narracion.length;
+      ctx.stars.setBrightness(n > N + 1 ? 0.3 : 0.12);
+      const narr = $$(el, '.narr');
+      // cada clic: lista de [línea, texto, pausa previa]
+      const seq = [
+        ...narr.map((l, i) => [[l, P.narracion[i], 0]]),
+        [[$(el, '.quote'), `“${Q[P.cita]}”`, 900], [$(el, '.sign'), Q.firma, 700]],
+        [[$(el, '.tw-remate'), P.remate, 700]],
+      ];
+      el.classList.toggle('quoting', n > N);
+      el.classList.toggle('closing', n > N + 1);
+      typeSteps(ctx, seq, n, instant, $(el, '.keyboard'), narr[0]);
     },
   },
 
@@ -648,48 +650,32 @@ export const SCENES = {
     },
   },
 
-  /* 9 · ACTO III · CIERRE (máquina de escribir) --------------------------- */
+  /* 9 · ACTO III · CIERRE (máquina de escribir + voz en off) ----------- */
   cierre: {
-    steps: 1,
+    steps: C.cierre.lineas.length + 3, // cita → líneas → continuación → gracias
     build(el) {
-      el.innerHTML = `${label(C.cierre.label)}
+      const K = C.cierre;
+      el.innerHTML = `${label(K.label)}
+        <div class="vo-tag">${K.vozTag}</div>
         <div class="typewriter tw-close">
-          <p class="tw-line quote"><span class="tw-text"></span></p>
-          <p class="tw-line sign"><span class="tw-text"></span></p>
-          <p class="tw-line cont"><span class="tw-text"></span></p>
-          <p class="tw-line sign sign-tec"><span class="tw-text"></span></p>
+          <div class="tw-group g-quote"><p class="tw-line quote"><span class="tw-text"></span></p><p class="tw-line sign"><span class="tw-text"></span></p></div>
+          <div class="tw-group g-lineas">${K.lineas.map(() => '<p class="tw-line linea"><span class="tw-text"></span></p>').join('')}</div>
+          <div class="tw-group g-cont"><p class="tw-line cont"><span class="tw-text"></span></p><p class="tw-line gracias"><span class="tw-text"></span></p><p class="tw-line sign sign-tec"><span class="tw-text"></span></p></div>
         </div>
         ${keyboardHTML()}`;
     },
     render(ctx, n, { instant }) {
-      const { el } = ctx;
-      ctx.stars.setBrightness(0.12);
-      const kb = $(el, '.keyboard');
-      const [q, s, c, s2] = $$(el, '.tw-line');
-      const quote = `“${Q[C.cierre.cita]}”`;
-      [q, s, c, s2].forEach(clearTyped);
-      el.classList.remove('continued');
-      if (n === 0) { q.appendChild(ctx.cursor); q.classList.add('in'); return; }
-      if (instant) {
-        setTyped(q, quote); setTyped(s, Q.firma); setTyped(c, C.cierre.continuacion); setTyped(s2, C.cierre.firma, ctx.cursor);
-        el.classList.add('continued'); ctx.stars.setBrightness(0.45);
-        return;
-      }
-      ctx.busy(true);
-      (async () => {
-        await ctx.sleep(500);
-        await type(ctx, q, quote, kb);
-        await ctx.sleep(600);
-        await type(ctx, s, Q.firma, kb);
-        await ctx.sleep(C.cierre.pausaMs); // pausa dramática, cursor parpadeando
-        if (!ctx.alive()) return;
-        el.classList.add('continued');
-        ctx.stars.setBrightness(0.45);
-        await type(ctx, c, C.cierre.continuacion, kb);
-        await ctx.sleep(700);
-        await type(ctx, s2, C.cierre.firma, kb);
-        ctx.busy(false);
-      })();
+      const { el } = ctx; const K = C.cierre;
+      const lin = $$(el, '.linea');
+      const seq = [
+        [[$(el, '.quote'), `“${Q[K.cita]}”`, 500], [$(el, '.sign'), Q.firma, 600]],
+        ...lin.map((l, i) => [[l, K.lineas[i], 500]]),
+        [[$(el, '.cont'), K.continuacion, 500]],
+        [[$(el, '.gracias'), K.gracias, 700], [$(el, '.sign-tec'), K.firma, 700]],
+      ];
+      el.classList.toggle('continued', n >= 2);
+      ctx.stars.setBrightness(n >= 2 ? 0.45 : 0.12);
+      typeSteps(ctx, seq, n, instant, $(el, '.keyboard'), $(el, '.quote'));
     },
   },
 

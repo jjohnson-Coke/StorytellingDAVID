@@ -716,3 +716,26 @@ svg .b { transform: none; filter: none; }
 
 /* Revelación: al avanzar, la frase gigante sale toda junta (sin heredar los retrasos de entrada del logo y el tagline) */
 .s-revelacion:not([data-phase="3"]) .giant > span { transition-delay: 0s; transition-duration: .7s; }
+
+/* Voz en off: etiqueta discreta en la plática y el cierre */
+.vo-tag { position: absolute; left: 200px; top: 150px; display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-2); padding: 8px 16px; border-radius: 99px; border: 1px solid rgba(108,180,228,.45); background: rgba(18,34,46,.8); }
+.vo-tag::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: blink 1.6s steps(1) infinite; }
+
+/* Plática: narración → cita → remate */
+.s-platica .g-remate { display: none; }
+.s-platica.closing .g-remate { display: flex; }
+.s-platica.closing .g-narr { display: none; }
+.s-platica .tw-remate { color: var(--accent); font-weight: 500; font-size: 50px; text-shadow: 0 0 30px rgba(108,180,228,.45); }
+.s-platica.closing .g-quote { opacity: .55; }
+
+/* Cierre: la cita se hace chica cuando llegan las líneas nuevas */
+.s-cierre .g-quote, .s-cierre .g-lineas, .s-cierre .g-cont { gap: 16px; }
+.s-cierre.continued .tw-line.quote { font-size: 38px; }
+.s-cierre .linea { font-size: 46px; }
+.s-cierre .gracias { font-size: 60px; font-weight: 600; color: var(--white); }
+/* Cierre: más aire para que todo quepa arriba del teclado */
+.s-cierre .typewriter { top: 215px; bottom: 330px; }
+.s-cierre.continued .tw-line.quote { font-size: 32px; }
+.s-cierre .linea { font-size: 40px; }
+.s-cierre .tw-close .cont { font-size: 44px; }
+.s-cierre .gracias { font-size: 54px; }
